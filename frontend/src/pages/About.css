@@ -1,61 +1,39 @@
 /* src/pages/About.css */
 
-/* Your existing custom color palette and styles */
-:root {
-  --background-dark: #12121e; /* Deep dark blue/purple */
-  --card-background: #1e1e30; /* Slightly lighter card background */
-  --accent-primary: #00e676; /* Vibrant green for primary elements */
-  --accent-secondary: #8258dc; /* Deep purple for secondary elements */
-  --text-light: #e0e0e0; /* Light gray for main text */
-  --text-medium: #b0b0b0; /* Medium gray for secondary text */
-  --border-color: #33334d; /* Subtle border color */
-  --glow-color: rgba(0, 230, 118, 0.4); /* Glow for primary accent */
-  --hover-card-bg: #2b2b40; /* Card background on hover */
-}
-
-body {
-    margin: 0;
-    background-color: var(--background-dark);
-    font-family: 'Arial', sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
 .about-page {
-  padding: 3rem 5%; 
-  max-width: 1200px; 
+  padding: 3rem 5%;
+  max-width: 1120px;
   margin: 0 auto;
-  color: var(--text-light); 
-  background-color: var(--background-dark);
-  min-height: 100vh; 
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  min-height: calc(100vh - 70px);
 }
 
 .about-header {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border-color); 
+  border-bottom: 1px solid var(--border);
 }
 
 .about-header h1 {
-  font-size: 3.5rem;
-  color: var(--accent-primary); 
+  font-size: 2.5rem;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
-  text-shadow: 0 0 10px var(--glow-color);
 }
 
 .about-header p {
-  font-size: 1.2rem;
-  color: var(--text-medium);
+  font-size: 1.1rem;
+  color: var(--text-secondary);
 }
 
 .about-section {
-  margin-bottom: 3rem;
-  background-color: var(--card-background); 
-  padding: 2.5rem;
-  border-radius: 12px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
-  border: 1px solid var(--border-color);
+  margin-bottom: 2.5rem;
+  background-color: var(--bg-surface);
+  padding: 2.25rem;
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
 }
 
 .about-section h2 {

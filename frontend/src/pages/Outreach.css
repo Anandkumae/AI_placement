@@ -2,7 +2,7 @@
     padding: 3rem 2rem;
     max-width: 1100px;
     margin: 0 auto;
-    color: #fff;
+    color: var(--text-primary);
 }
 
 .outreach-grid {
@@ -39,24 +39,24 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--border);
     padding-bottom: 1rem;
     margin-bottom: 1.5rem;
 }
 
 .output-text {
     line-height: 1.7;
-    color: #e0e0e0;
+    color: var(--text-primary);
     font-size: 1rem;
     white-space: pre-wrap;
 }
 
 .highlight-header {
-    color: #8b5cf6;
+    color: var(--accent-secondary);
     font-weight: bold;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     margin-top: 2rem;
-    border-bottom: 1px dashed rgba(139, 92, 246, 0.3);
+    border-bottom: 1px dashed var(--border);
     padding-bottom: 5px;
 }
 
@@ -66,24 +66,26 @@
     align-items: center;
     justify-content: center;
     height: 100%;
-    opacity: 0.3;
+    color: var(--text-muted);
 }
 
 .envelope-icon {
-    font-size: 4rem;
+    font-size: 3.5rem;
     margin-bottom: 1rem;
 }
 
 .copy-btn {
-    background: rgba(139, 92, 246, 0.2);
-    border: 1px solid #8b5cf6;
-    color: white;
+    background: var(--bg-subtle);
+    border: 1px solid var(--accent-secondary);
+    color: var(--accent-secondary);
     padding: 6px 15px;
     border-radius: 6px;
     cursor: pointer;
+    font-weight: 600;
     transition: all 0.2s;
 }
 
 .copy-btn:hover {
-    background: #8b5cf6;
+    background: var(--accent-secondary);
+    color: #ffffff;
 }

@@ -1,7 +1,7 @@
 {
-  "name": "careercraft-backend",
+  "name": "skillbridge-backend",
   "version": "1.0.0",
-  "description": "Backend for CareerCraft AI-Powered Career Path Recommendation",
+  "description": "Backend for Skillbridge AI-Powered Career Path Recommendation",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

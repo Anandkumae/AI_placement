@@ -1,83 +1,83 @@
-/* src/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
-/* 1. Define the new vibrant and professional color scheme */
-:root {
-  --primary-color: #4F46E5;    /* Vibrant Indigo */
-  --secondary-color: #14B8A6;   /* Bright Teal */
-  --dark-text: #111827;         /* Near Black for high contrast */
-  --light-text: #FFFFFF;
-  --bg-light: #F9FAFB;         /* Off-white background */
-  --bg-white: #FFFFFF;
-  --border-color: #E5E7EB;
-  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+/* ── Unified Design Tokens: Light Theme (Default) ── */
+:root,
+[data-theme='light'] {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f1f5f9;
+  --bg-subtle: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #059669;
+  --accent-hover: #047857;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+  --accent-secondary: #4f46e5;
+  --border: #e2e8f0;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+
+  /* Legacy variable mappings for existing pages */
+  --background-dark: #f8fafc;
+  --card-background: #ffffff;
+  --hover-card-bg: #f1f5f9;
+  --text-light: #0f172a;
+  --text-medium: #475569;
+  --accent-primary: #059669;
+  --border-color: #e2e8f0;
+  --glow-color: rgba(5, 150, 105, 0.14);
+  --gradient-accent: linear-gradient(90deg, #059669, #4f46e5);
+
+  --primary-color: #4f46e5;
+  --secondary-color: #059669;
+  --dark-text: #0f172a;
+  --light-text: #ffffff;
+  --bg-light: #f8fafc;
+  --bg-white: #ffffff;
+  --box-shadow: var(--shadow-md);
 }
 
-/* 2. Global body styles */
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: var(--bg-light);
-  color: var(--dark-text);
-  font-size: 18px; /* Increased base font size for better readability globally */
-  line-height: 1.6;
+/* ── Dark Theme ── */
+[data-theme='dark'] {
+  --bg-canvas: #09090b;
+  --bg-surface: #111116;
+  --bg-surface-hover: #181820;
+  --bg-subtle: #18181f;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-secondary: #818cf8;
+  --border: rgba(255, 255, 255, 0.09);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.5);
+
+  /* Legacy variable mappings */
+  --background-dark: #09090b;
+  --card-background: #111116;
+  --hover-card-bg: #181820;
+  --text-light: #f4f4f5;
+  --text-medium: #a1a1aa;
+  --accent-primary: #10b981;
+  --border-color: rgba(255, 255, 255, 0.09);
+  --glow-color: rgba(16, 185, 129, 0.18);
+  --gradient-accent: linear-gradient(90deg, #10b981, #818cf8);
+
+  --primary-color: #818cf8;
+  --secondary-color: #10b981;
+  --dark-text: #f4f4f5;
+  --bg-light: #09090b;
+  --bg-white: #111116;
+  --box-shadow: var(--shadow-md);
 }
 
-/* 3. Main content area padding to account for fixed navbar */
-main {
-  padding-top: 70px; /* Matches navbar height */
-}
-
-/* 4. Reusable banner style for all pages */
-.page-banner {
-  height: 40vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: var(--light-text);
-  background-size: cover;
-  background-position: center;
-  position: relative;
-}
-
-/* Dark overlay for better text readability on banners */
-.page-banner::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 1;
-}
-
-.page-banner h1, .page-banner p {
-  position: relative;
-  z-index: 2;
-}
-
-.page-banner h1 {
-  font-size: 3.5rem;
-  margin: 0;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
-}
-
-.page-banner p {
-  font-size: 1.25rem;
-  margin-top: 0.5rem;
-  max-width: 600px;
-}
-
-/* ── Google Font & Smooth Scroll ── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-* {
+/* ── Reset & Base Typography ── */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -86,7 +86,64 @@ html {
 }
 
 body {
+  margin: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.mono,
+code,
+pre,
+.stat-number,
+.pstat-val,
+.pm-stat-value,
+.strength-percentage,
+.donut-label,
+.score-display span,
+.score-badge {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  padding-top: 70px;
+}
+
+.app-container {
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+}
+
+/* ── Surface & Icon Helpers ── */
+.glass {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.icon-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 /* ── Loading Screen ── */
@@ -95,20 +152,73 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  font-size: 1.2rem;
-  color: #9090b0;
-  background: #0d0d1a;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
 }
 
-/* ── App Container ── */
-.app-container {
-  min-height: 100vh;
-  background: #12121e;
+/* ── Reusable Page Banner ── */
+.page-banner {
+  height: 36vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.page-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  z-index: 1;
+}
+
+.page-banner h1,
+.page-banner p {
+  position: relative;
+  z-index: 2;
+}
+
+.page-banner h1 {
+  font-size: 2.75rem;
+  margin: 0;
+  color: #ffffff;
+}
+
+.page-banner p {
+  font-size: 1.125rem;
+  margin-top: 0.5rem;
+  max-width: 600px;
+}
+
+/* ── Snappy Entrance Animation ── */
+.fade-in {
+  animation: globalFadeIn 0.22s ease-out both;
+}
+
+@keyframes globalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ── Global Mobile Fixes ── */
 @media (max-width: 768px) {
-  body {
+  body,
+  html {
+    overflow-x: hidden;
+    max-width: 100vw;
     font-size: 15px;
   }
 
@@ -116,39 +226,19 @@ body {
     padding-top: 70px;
   }
 
-  h1 { font-size: 1.8rem !important; }
-  h2 { font-size: 1.4rem !important; }
+  h1 {
+    font-size: 1.75rem;
+  }
 
-  /* Prevent horizontal scroll */
-  body, html {
-    overflow-x: hidden;
-    max-width: 100vw;
+  h2 {
+    font-size: 1.35rem;
   }
 }
 
-@media (max-width: 480px) {
-  body {
-    font-size: 14px;
-  }
-
-  h1 { font-size: 1.5rem !important; }
-}
-
-/* ── Utility: Fade-in animation ── */
-.fade-in {
-  animation: globalFadeIn 0.5s ease-out both;
-}
-
-@keyframes globalFadeIn {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Touch-friendly interactive elements ── */
 @media (hover: none) {
-  button, a, [role="button"] {
+  button,
+  a,
+  [role='button'] {
     -webkit-tap-highlight-color: transparent;
   }
 }
-
-

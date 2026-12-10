@@ -9,11 +9,11 @@ async function testDB() {
         await connectDB();
         console.log('Connected successfully!');
 
-        let testUser = await User.findByEmail('test@careercraft.local');
+        let testUser = await User.findByEmail('test@skillbridge.local');
         if (!testUser) {
             testUser = await User.create({
                 name: 'Test User',
-                email: 'test@careercraft.local',
+                email: 'test@skillbridge.local',
                 password: 'password123',
             });
         }

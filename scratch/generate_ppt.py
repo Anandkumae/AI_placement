@@ -65,7 +65,7 @@ def create_presentation():
         ftf = footer_box.text_frame
         ftf.word_wrap = True
         fp = ftf.paragraphs[0]
-        fp.text = "AI-Powered Career Path Recommendation (CareerCraft) | BE-CSE"
+        fp.text = "AI-Powered Career Path Recommendation (Skillbridge) | BE-CSE"
         fp.font.name = "Arial"
         fp.font.size = Pt(10)
         fp.font.color.rgb = TEXT_GRAY
@@ -98,7 +98,7 @@ def create_presentation():
     p.alignment = PP_ALIGN.LEFT
     
     p2 = tf.add_paragraph()
-    p2.text = "CareerCraft: Your Ultimate Career Compass & B2B Recruitment Platform"
+    p2.text = "Skillbridge: Your Ultimate Career Compass & B2B Recruitment Platform"
     p2.font.name = "Arial"
     p2.font.size = Pt(18)
     p2.font.color.rgb = TEXT_LIGHT
@@ -170,7 +170,7 @@ def create_presentation():
     p.font.color.rgb = ACCENT_CYAN
     
     bullets = [
-        "CareerCraft is an AI-powered 'Super App' designed for career exploration and B2B recruitment.",
+        "Skillbridge is an AI-powered 'Super App' designed for career exploration and B2B recruitment.",
         "Integrates dynamic machine learning guidance with resume analysis, interview coaching, and project suggestions.",
         "Acts as a comprehensive roadmap for graduating students to achieve industry readiness."
     ]
@@ -565,7 +565,7 @@ def create_presentation():
     p_con.font.color.rgb = ACCENT_CYAN
     
     c_points = [
-        "CareerCraft bridges the gap between educational preparation and industrial recruitment.",
+        "Skillbridge bridges the gap between educational preparation and industrial recruitment.",
         "AI Career Assessment provides precise, individualized direction for students.",
         "The B2B Portal provides hiring managers with a highly simplified candidate screening funnel.",
         "Improves student hiring opportunities by showcasing verified milestone accomplishments."

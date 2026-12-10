@@ -271,16 +271,15 @@ const GenericResourcePage = () => {
                                 style={{
                                     padding: '0.8rem 1.5rem',
                                     borderRadius: '8px',
-                                    border: 'none',
-                                    background: isCompleted ? 'rgba(34, 197, 94, 0.2)' : 'rgba(255, 255, 255, 0.1)',
-                                    color: isCompleted ? '#4ade80' : '#fff',
+                                    background: isCompleted ? 'var(--accent-soft)' : 'var(--bg-subtle)',
+                                    color: isCompleted ? 'var(--accent)' : 'var(--text-primary)',
                                     fontWeight: 'bold',
                                     cursor: 'pointer',
-                                    transition: 'all 0.3s ease',
+                                    transition: 'all 0.2s ease',
                                     display: 'flex',
                                     alignItems: 'center',
                                     gap: '0.5rem',
-                                    border: isCompleted ? '1px solid rgba(34, 197, 94, 0.5)' : '1px solid rgba(255, 255, 255, 0.2)'
+                                    border: isCompleted ? '1px solid var(--accent)' : '1px solid var(--border)'
                                 }}
                             >
                                 {isCompleted ? '✅ Completed' : 'Mark as Complete'}

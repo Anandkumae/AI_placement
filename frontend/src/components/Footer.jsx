@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer className="footer-container">
       <div className="footer-content">
-        <p>&copy; 2025 Cloud-Ops. All Rights Reserved.</p>
+        <p>&copy; 2026 Skillbridge. All Rights Reserved.</p>
         <div className="footer-links">
           <a href="/about">About Us</a>
         </div>

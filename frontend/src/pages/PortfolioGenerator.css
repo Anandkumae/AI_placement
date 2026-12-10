@@ -2,21 +2,19 @@
     padding: 3rem 2rem;
     max-width: 1400px;
     margin: 0 auto;
-    color: #fff;
+    color: var(--text-primary);
     min-height: 85vh;
 }
 
 .portfolio-header {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
 }
 
 .portfolio-header h1 {
-    font-size: 2.5rem;
-    background: linear-gradient(90deg, #ff007a, #7a00ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 1rem;
+    font-size: 2.3rem;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
 }
 
 .portfolio-layout {
@@ -30,10 +28,10 @@
 }
 
 .portfolio-form-card h2, .portfolio-preview-card h2 {
-    color: #ff007a;
+    color: var(--accent-secondary);
     margin-bottom: 1.5rem;
-    font-size: 1.5rem;
-    border-bottom: 1px solid rgba(255, 0, 122, 0.3);
+    font-size: 1.4rem;
+    border-bottom: 1px solid var(--border);
     padding-bottom: 0.5rem;
 }
 
@@ -44,36 +42,35 @@
 .portfolio-form-card input, .portfolio-form-card textarea {
     width: 100%;
     padding: 12px;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #fff;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
     border-radius: 8px;
     font-family: inherit;
-    transition: border-color 0.3s ease;
+    transition: border-color 0.2s ease;
 }
 
 .portfolio-form-card input:focus, .portfolio-form-card textarea:focus {
     outline: none;
-    border-color: #ff007a;
+    border-color: var(--accent-secondary);
 }
 
 .generate-btn {
     width: 100%;
-    padding: 15px;
-    background: linear-gradient(45deg, #ff007a, #7a00ff);
+    padding: 14px;
+    background: var(--accent-secondary);
     color: #fff;
     font-weight: bold;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: opacity 0.2s ease;
     margin-top: 1rem;
 }
 
 .generate-btn:hover:not(:disabled) {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 20px rgba(255, 0, 122, 0.4);
+    opacity: 0.92;
 }
 
 .generate-btn:disabled {
@@ -90,27 +87,27 @@
 .portfolio-iframe {
     width: 100%;
     height: 500px;
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fff; /* Ensuring iframe background is white by default if dark mode fails */
+    background: #fff;
     margin-bottom: 1rem;
 }
 
 .download-code-btn {
     width: 100%;
     padding: 12px;
-    background: #00ff88;
-    color: #000;
+    background: var(--accent);
+    color: #ffffff;
     font-weight: bold;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease;
 }
 
 .download-code-btn:hover {
-    background: #00d4ff;
+    background: var(--accent-hover);
 }
 
 .empty-preview, .loading-state {
@@ -119,9 +116,9 @@
     justify-content: center;
     align-items: center;
     height: 500px;
-    border: 2px dashed rgba(255, 255, 255, 0.1);
+    border: 2px dashed var(--border);
     border-radius: 8px;
-    color: #b0b0b0;
+    color: var(--text-secondary);
     text-align: center;
 }
 

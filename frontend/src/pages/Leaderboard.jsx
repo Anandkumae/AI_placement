@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Flame, Gem } from 'lucide-react';
 import { getLeaderboard } from '../services/api';
 import './Leaderboard.css';
 
@@ -28,7 +29,7 @@ const Leaderboard = () => {
         <div className="leaderboard-container">
             <div className="leaderboard-header">
                 <h1>Global AI Talent Leaderboard</h1>
-                <p>The top 10 future-ready tech minds in the CareerCraft ecosystem.</p>
+                <p>The top 10 future-ready tech minds in the Skillbridge ecosystem.</p>
             </div>
 
             <div className="leaderboard-card glass">
@@ -50,8 +51,8 @@ const Leaderboard = () => {
                                     ))}
                                 </div>
                             </div>
-                            <span className="streak">🔥 {user.streak}</span>
-                            <span className="points">💎 {user.points}</span>
+                            <span className="streak"><Flame size={15} /> {user.streak}</span>
+                            <span className="points"><Gem size={15} /> {user.points}</span>
                         </div>
                     ))}
                 </div>

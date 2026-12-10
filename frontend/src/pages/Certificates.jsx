@@ -5,7 +5,7 @@ const Certificates = () => {
     const [badges, setBadges] = useState([]);
 
     useEffect(() => {
-        const storedData = localStorage.getItem('careerCraftGamification');
+        const storedData = localStorage.getItem('skillbridgeGamification');
         if (storedData) {
             const parsed = JSON.parse(storedData);
             setBadges(parsed.badges || ['Newcomer 🎯']);
@@ -32,7 +32,7 @@ const Certificates = () => {
                         <div className="cert-ribbon">AI Verified</div>
                         <div className="cert-icon">🥇</div>
                         <h3>{badge}</h3>
-                        <p>Certified by CareerCraft AI Engine</p>
+                        <p>Certified by Skillbridge AI Engine</p>
                         <div className="cert-meta">
                             <span>Issue Date: {new Date().toLocaleDateString()}</span>
                             <span>ID: CC-{Math.floor(Math.random() * 100000)}</span>

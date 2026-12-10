@@ -2,7 +2,7 @@
     padding: 3rem 2rem;
     max-width: 1400px;
     margin: 0 auto;
-    color: #fff;
+    color: var(--text-primary);
     min-height: 100vh;
 }
 
@@ -12,8 +12,8 @@
 }
 
 .ats-header h1 {
-    font-size: 2.5rem;
-    color: #00ff88;
+    font-size: 2.3rem;
+    color: var(--accent);
     margin-bottom: 1rem;
 }
 
@@ -31,9 +31,9 @@
 .ats-form-container input, .ats-form-container textarea {
     width: 100%;
     padding: 12px;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #fff;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
     border-radius: 8px;
     margin-bottom: 1rem;
     font-family: inherit;
@@ -41,30 +41,30 @@
 
 .ats-form-container input:focus, .ats-form-container textarea:focus {
     outline: none;
-    border-color: #00ff88;
+    border-color: var(--accent);
 }
 
 .download-btn {
     width: 100%;
     padding: 15px;
-    background: #00ff88;
-    color: #000;
+    background: var(--accent);
+    color: #ffffff;
     font-weight: bold;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 }
 
 .download-btn:hover {
-    background: #00d4ff;
-    transform: translateY(-2px);
+    background: var(--accent-hover);
+    transform: translateY(-1px);
 }
 
 .preview-title {
     text-align: center;
-    color: #b0b0b0;
+    color: var(--text-secondary);
     margin-bottom: 1rem;
 }
 

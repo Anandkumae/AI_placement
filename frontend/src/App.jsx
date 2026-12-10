@@ -65,17 +65,21 @@ import Leaderboard from './pages/Leaderboard';
 // --- Import All Resource Pages ---
 
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
+import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import JobMatchScore from './pages/JobMatchScore';
 import Profile from './pages/Profile';
+import ProgressAndMistakes from './pages/ProgressAndMistakes';
 
 function App() {
   return (
-    <AuthProvider>
-      <Router>
+    <ThemeProvider>
+      <AuthProvider>
+        <Router>
         <div className="app-container">
           <Navbar />
           <main className="main-content">
@@ -87,34 +91,35 @@ function App() {
               <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route path="/reset-password/:token" element={<ResetPassword />} />
               
-              <Route path="/dashboard" element={<Dashboard />} />
-              <Route path="/assessment" element={<Assessment />} />
+              <Route path="/dashboard" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><Dashboard /></ProtectedRoute>} />
+              <Route path="/my-progress" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><ProgressAndMistakes /></ProtectedRoute>} />
+              <Route path="/assessment" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><Assessment /></ProtectedRoute>} />
 
               <Route path="/roadmaps" element={<Roadmap />} />
               <Route path="/skill-roadmap" element={<SkillRoadmap />} />
               <Route path="/about" element={<About />} />
-              
-              <Route path="/resume-builder" element={<ResumeBuilder />} />
-              <Route path="/cover-letter" element={<CoverLetter />} />
-              <Route path="/jobs" element={<Jobs />} />
-              <Route path="/mock-interview" element={<MockInterview />} />
+
+              <Route path="/resume-builder" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><ResumeBuilder /></ProtectedRoute>} />
+              <Route path="/cover-letter" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><CoverLetter /></ProtectedRoute>} />
+              <Route path="/jobs" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><Jobs /></ProtectedRoute>} />
+              <Route path="/mock-interview" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><MockInterview /></ProtectedRoute>} />
               <Route path="/languages" element={<LearnGlobalLanguages />} />
               <Route path="/languages/:languageId" element={<LanguageRoadmap />} />
-              <Route path="/project-generator" element={<ProjectGenerator />} />
-              <Route path="/github-analyzer" element={<GitHubAnalyzer />} />
-              <Route path="/ats-resume" element={<ATSResumeMaker />} />
-              <Route path="/portfolio-generator" element={<PortfolioGenerator />} />
+              <Route path="/project-generator" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><ProjectGenerator /></ProtectedRoute>} />
+              <Route path="/github-analyzer" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><GitHubAnalyzer /></ProtectedRoute>} />
+              <Route path="/ats-resume" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><ATSResumeMaker /></ProtectedRoute>} />
+              <Route path="/portfolio-generator" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><PortfolioGenerator /></ProtectedRoute>} />
               <Route path="/u/:username" element={<PortfolioGenerator />} />
-              <Route path="/hr-portal" element={<HRDashboard />} />
-              <Route path="/video-script" element={<VideoScript />} />
-              <Route path="/cheat-sheet" element={<CheatSheet />} />
-              <Route path="/salary-insight" element={<SalaryInsight />} />
-              <Route path="/salary-negotiation" element={<SalaryNegotiation />} />
-              <Route path="/outreach" element={<Outreach />} />
-              <Route path="/certificates" element={<Certificates />} />
-              <Route path="/skill-quiz" element={<SkillQuiz />} />
+              <Route path="/hr-portal" element={<ProtectedRoute allowedRoles={['recruiter', 'admin']}><HRDashboard /></ProtectedRoute>} />
+              <Route path="/video-script" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><VideoScript /></ProtectedRoute>} />
+              <Route path="/cheat-sheet" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><CheatSheet /></ProtectedRoute>} />
+              <Route path="/salary-insight" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><SalaryInsight /></ProtectedRoute>} />
+              <Route path="/salary-negotiation" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><SalaryNegotiation /></ProtectedRoute>} />
+              <Route path="/outreach" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><Outreach /></ProtectedRoute>} />
+              <Route path="/certificates" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><Certificates /></ProtectedRoute>} />
+              <Route path="/skill-quiz" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><SkillQuiz /></ProtectedRoute>} />
               <Route path="/leaderboard" element={<Leaderboard />} />
-              <Route path="/profile" element={<Profile />} />
+              <Route path="/profile" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><Profile /></ProtectedRoute>} />
 
             {/* --- Main Job-Based Roadmap Routes --- */}
             <Route path="/data-scientist" element={<DataScientistRoadmap />} />
@@ -146,7 +151,7 @@ function App() {
             <Route path="/skills/c" element={<CRoadmap />} />
             <Route path="/skills/golang" element={<GolangRoadmap />} />
             <Route path="/skills/bash" element={<BashRoadmap />} />
-            <Route path="/job-match" element={<JobMatchScore />} />
+            <Route path="/job-match" element={<ProtectedRoute allowedRoles={['candidate', 'admin']}><JobMatchScore /></ProtectedRoute>} />
 
 
 
@@ -183,7 +188,8 @@ function App() {
         <AIChatbot />
       </div>
       </Router>
-    </AuthProvider>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

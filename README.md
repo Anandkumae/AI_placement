@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Harishganth-0704/AI-Based-Smart-Career-Guidance-Recruitment-Platform/main/frontend/public/vite.svg" width="100" height="100" alt="CareerCraft Logo" />
+  <img src="https://raw.githubusercontent.com/Harishganth-0704/AI-Based-Smart-Career-Guidance-Recruitment-Platform/main/frontend/public/vite.svg" width="100" height="100" alt="Skillbridge Logo" />
   
-  # 🚀 CareerCraft: AI-Powered Career Path Recommendation
+  # 🚀 Skillbridge: AI-Powered Career Path Recommendation
   
   **The Ultimate AI Career Compass & B2B Recruitment Ecosystem**
   
@@ -14,7 +14,7 @@
 
 <br />
 
-CareerCraft is an **AI-powered "Super App"** designed to bridge the gap between job seekers and recruiters. It acts as a comprehensive ecosystem that helps students, graduates, and career switchers explore tech roles, prepare for interviews, and build stunning portfolios—all while giving HR professionals a dedicated portal for smart candidate matchmaking.
+Skillbridge is an **AI-powered "Super App"** designed to bridge the gap between job seekers and recruiters. It acts as a comprehensive ecosystem that helps students, graduates, and career switchers explore tech roles, prepare for interviews, and build stunning portfolios—all while giving HR professionals a dedicated portal for smart candidate matchmaking.
 
 Built specifically to solve real-world career confusion through dynamic roadmaps and AI-driven gamification.
 
@@ -23,7 +23,7 @@ Built specifically to solve real-world career confusion through dynamic roadmaps
 ## 📸 Platform Sneak Peek
 
 <div align="center">
-  <img src="home_screenshot.png" width="800" alt="CareerCraft Home Page" style="border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);" />
+  <img src="home_screenshot.png" width="800" alt="Skillbridge Home Page" style="border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);" />
   <br/>
   <img src="dashboard_screenshot.png" width="390" alt="Dashboard" style="border-radius: 10px; margin-right: 10px;" />
   <img src="roadmaps_screenshot.png" width="390" alt="Roadmaps" style="border-radius: 10px;" />
@@ -60,7 +60,7 @@ Built specifically to solve real-world career confusion through dynamic roadmaps
 | **Frontend** | React 19, Vite 7, React Router 7, Vanilla CSS (Glassmorphism UI) |
 | **Backend** | Node.js, Express.js |
 | **Database** | MongoDB (Mongoose ORM) |
-| **AI Integration** | Google Gemini AI API (`gemini-2.5-flash`) |
+| **AI Integration** | Google Gemini AI API (`gemini-3.5-flash-lite`) |
 | **Security** | `bcryptjs`, `jsonwebtoken`, `helmet`, `express-rate-limit` |
 | **Utilities** | `nodemailer` (Emails), `python-pptx`, `reportlab` |
 

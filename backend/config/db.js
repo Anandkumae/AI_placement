@@ -4,7 +4,7 @@ const hasDiscreteConfig = Boolean(process.env.PGHOST);
 
 const connectionString =
     process.env.DATABASE_URL ||
-    'postgresql://postgres:postgres@localhost:5432/careercraft';
+    'postgresql://postgres:postgres@localhost:5432/skillbridge';
 
 const targetHost = hasDiscreteConfig ? process.env.PGHOST : connectionString;
 
@@ -42,6 +42,7 @@ const initSchema = async () => {
             name VARCHAR(255) NOT NULL,
             email VARCHAR(255) NOT NULL UNIQUE,
             password VARCHAR(255) NOT NULL,
+            role VARCHAR(50) NOT NULL DEFAULT 'candidate',
             points INTEGER NOT NULL DEFAULT 100,
             streak INTEGER NOT NULL DEFAULT 1,
             last_login TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -51,6 +52,11 @@ const initSchema = async () => {
             reset_password_expire TIMESTAMPTZ,
             created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
+    `);
+
+    await pool.query(`
+        ALTER TABLE users
+        ADD COLUMN IF NOT EXISTS role VARCHAR(50) NOT NULL DEFAULT 'candidate';
     `);
 
     await pool.query(`
@@ -66,8 +72,41 @@ const initSchema = async () => {
     `);
 
     await pool.query(`
+        CREATE TABLE IF NOT EXISTS learning_attempts (
+            id SERIAL PRIMARY KEY,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            attempt_type VARCHAR(50) NOT NULL,
+            topic VARCHAR(255) NOT NULL,
+            score INTEGER NOT NULL DEFAULT 0,
+            total_questions INTEGER NOT NULL DEFAULT 1,
+            details JSONB NOT NULL DEFAULT '[]'::JSONB,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+    `);
+
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS mistakes (
+            id SERIAL PRIMARY KEY,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            attempt_id INTEGER REFERENCES learning_attempts(id) ON DELETE SET NULL,
+            source_type VARCHAR(50) NOT NULL,
+            topic VARCHAR(255) NOT NULL,
+            question TEXT NOT NULL,
+            user_answer TEXT,
+            correct_answer TEXT,
+            explanation TEXT,
+            ai_lesson TEXT,
+            resolved BOOLEAN NOT NULL DEFAULT FALSE,
+            resolved_at TIMESTAMPTZ,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+    `);
+
+    await pool.query(`
         CREATE INDEX IF NOT EXISTS idx_assessments_user_id ON assessments(user_id);
         CREATE INDEX IF NOT EXISTS idx_users_points ON users(points DESC);
+        CREATE INDEX IF NOT EXISTS idx_learning_attempts_user_id ON learning_attempts(user_id, created_at DESC);
+        CREATE INDEX IF NOT EXISTS idx_mistakes_user_id ON mistakes(user_id, resolved, created_at DESC);
     `);
 };
 

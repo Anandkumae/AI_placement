@@ -6,20 +6,9 @@ import RecommendedChannels from '../components/RecommendedChannels';
 import { AuthContext } from '../context/AuthContext';
 
 const styles = `
-:root {
-  --background-dark: #12121e;
-  --card-background: #1e1e30;
-  --accent-primary: #00e676;
-  --accent-secondary: #8258dc;
-  --text-light: #e0e0e0;
-  --text-medium: #b0b0b0;
-  --border-color: #33334d;
-  --hover-card-bg: #2b2b40;
-}
-
 .ds-roadmap-container {
-  background-color: var(--background-dark);
-  color: var(--text-light);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   min-height: 100vh;
   padding: 4rem 5%;
   font-family: 'Inter', sans-serif;
@@ -31,28 +20,27 @@ const styles = `
 }
 
 .ds-roadmap-header h1 {
-  font-size: 3.5rem;
-  font-weight: 700;
-  color: var(--text-light);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--text-primary);
   margin-bottom: 1rem;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
 }
 
 .ds-roadmap-header p {
-  font-size: 1.2rem;
-  color: var(--text-medium);
+  font-size: 1.15rem;
+  color: var(--text-secondary);
   max-width: 800px;
   margin: 0 auto;
   line-height: 1.6;
 }
 
 .phase-card {
-  background-color: var(--card-background);
-  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   margin-bottom: 2rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
 }
 
 .phase-header {

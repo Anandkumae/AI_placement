@@ -4,8 +4,8 @@ import RecommendedChannels from '../components/RecommendedChannels';
 
 const styles = `
 .gd-roadmap-container {
-  background-color: #12121e;
-  color: #e0e0e0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
   min-height: 100vh;
   padding: 4rem 5%;
   font-family: 'Inter', sans-serif;
@@ -13,34 +13,34 @@ const styles = `
 
 .gd-roadmap-header {
   text-align: center;
-  margin-bottom: 4rem;
+  margin-bottom: 3rem;
 }
 
 .gd-roadmap-header h1 {
-  font-size: 3.5rem;
-  font-weight: 700;
-  color: #fff;
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
 .gd-roadmap-header p {
-  font-size: 1.2rem;
-  color: #b0b0b0;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
   max-width: 800px;
   margin: 0 auto;
   line-height: 1.6;
 }
 
 .gd-phase-card {
-  background-color: #1e1e30;
-  border: 1px solid #33334d;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .gd-phase-header {
-  padding: 1.5rem 2rem;
+  padding: 1.4rem 1.75rem;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
@@ -48,15 +48,15 @@ const styles = `
 }
 
 .gd-phase-header h2 {
-  font-size: 1.6rem;
-  color: #00e676;
+  font-size: 1.35rem;
+  color: var(--accent);
   margin: 0;
 }
 
 .gd-phase-toggle {
-  font-size: 2rem;
-  color: #8258dc;
-  transition: transform 0.3s ease;
+  font-size: 1.8rem;
+  color: var(--accent-secondary);
+  transition: transform 0.2s ease;
 }
 
 .gd-phase-card.active .gd-phase-toggle {
@@ -64,30 +64,30 @@ const styles = `
 }
 
 .gd-phase-content {
-  padding: 0 2rem 2rem 2rem;
-  border-top: 1px solid #33334d;
+  padding: 0 1.75rem 1.75rem;
+  border-top: 1px solid var(--border);
 }
 
 .gd-phase-content p {
-  color: #b0b0b0;
-  line-height: 1.7;
+  color: var(--text-secondary);
+  line-height: 1.65;
 }
 
 .gd-resources-button {
   display: inline-block;
   margin-top: 1rem;
-  padding: 0.7rem 1.5rem;
-  background-color: #8258dc;
+  padding: 0.65rem 1.4rem;
+  background-color: var(--accent-secondary);
   color: #fff;
   text-decoration: none;
   font-weight: 600;
-  border-radius: 25px;
-  transition: all 0.3s ease;
+  border-radius: 8px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .gd-resources-button:hover {
-  background-color: #9a6ce1;
-  transform: translateY(-2px);
+  opacity: 0.92;
+  transform: translateY(-1px);
 }
 `;
 

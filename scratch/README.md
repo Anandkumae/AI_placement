@@ -1,6 +1,6 @@
 # 📁 Scratch / Developer Utilities
 
-This folder contains **developer-only utility scripts** used during development and documentation generation. These scripts are **not part of the main application** and are not required to run CareerCraft.
+This folder contains **developer-only utility scripts** used during development and documentation generation. These scripts are **not part of the main application** and are not required to run Skillbridge.
 
 ## Files
 

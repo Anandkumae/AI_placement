@@ -2,6 +2,7 @@ const bcrypt = require('bcryptjs');
 const { query } = require('../config/db');
 
 const EMAIL_REGEX = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+const ALLOWED_ROLES = ['candidate', 'recruiter'];
 
 const formatUser = (row, { includePassword = false } = {}) => {
     if (!row) return null;
@@ -11,6 +12,7 @@ const formatUser = (row, { includePassword = false } = {}) => {
         id: row.id,
         name: row.name,
         email: row.email,
+        role: row.role || 'candidate',
         points: row.points,
         streak: row.streak,
         lastLogin: row.last_login,
@@ -34,7 +36,7 @@ const hashPassword = async (plainPassword) => {
 };
 
 const User = {
-    async create({ name, email, password }) {
+    async create({ name, email, password, role = 'candidate' }) {
         if (!name || !String(name).trim()) {
             throw new Error('Please add a name');
         }
@@ -45,12 +47,13 @@ const User = {
             throw new Error('Password must be at least 6 characters');
         }
 
+        const safeRole = ALLOWED_ROLES.includes(role) ? role : 'candidate';
         const hashedPassword = await hashPassword(password);
         const { rows } = await query(
-            `INSERT INTO users (name, email, password)
-             VALUES ($1, $2, $3)
+            `INSERT INTO users (name, email, password, role)
+             VALUES ($1, $2, $3, $4)
              RETURNING *`,
-            [String(name).trim(), String(email).trim(), hashedPassword]
+            [String(name).trim(), String(email).trim().toLowerCase(), hashedPassword, safeRole]
         );
 
         return formatUser(rows[0]);
@@ -59,7 +62,7 @@ const User = {
     async findByEmail(email, { includePassword = false } = {}) {
         if (!email) return null;
         const { rows } = await query(
-            'SELECT * FROM users WHERE email = $1 LIMIT 1',
+            'SELECT * FROM users WHERE LOWER(email) = LOWER($1) LIMIT 1',
             [String(email).trim()]
         );
         return formatUser(rows[0], { includePassword });
@@ -154,6 +157,27 @@ const User = {
             points: row.points,
             badges: row.badges || ['Newcomer 🎯'],
             streak: row.streak,
+        }));
+    },
+
+    async findCandidates() {
+        const { rows } = await query(
+            `SELECT u.id, u.name, u.email, u.role, u.points, u.streak, u.badges, u.completed_modules, u.created_at,
+                    COUNT(DISTINCT a.id)::INTEGER AS assessments_count,
+                    COUNT(DISTINCT la.id)::INTEGER AS attempts_count,
+                    COALESCE(ROUND(AVG(la.score))::INTEGER, 0) AS avg_score
+             FROM users u
+             LEFT JOIN assessments a ON a.user_id = u.id
+             LEFT JOIN learning_attempts la ON la.user_id = u.id
+             WHERE u.role = 'candidate'
+             GROUP BY u.id
+             ORDER BY u.points DESC`
+        );
+        return rows.map((row) => ({
+            ...formatUser(row),
+            assessmentsCount: row.assessments_count,
+            attemptsCount: row.attempts_count,
+            avgScore: row.avg_score,
         }));
     },
 

@@ -1,11 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Bot, X, Send } from 'lucide-react';
 import './AIChatbot.css';
 import axios from 'axios';
 
 const AIChatbot = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([
-        { role: 'ai', text: 'Hello! I am your CareerCraft AI Assistant. How can I help you today?' }
+        { role: 'ai', text: 'Hello! I am your Skillbridge AI Assistant. How can I help you today?' }
     ]);
     const [input, setInput] = useState('');
     const [loading, setLoading] = useState(false);
@@ -62,13 +63,13 @@ const AIChatbot = () => {
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label="Toggle Chatbot"
             >
-                {isOpen ? '✕' : '🤖'}
+                {isOpen ? <X size={20} strokeWidth={2.2} /> : <Bot size={22} strokeWidth={2} />}
             </button>
 
             {/* Chat Window - Always in DOM but hidden via CSS for better stability */}
             <div className={`chatbot-window glass ${isOpen ? 'show' : ''}`}>
                 <div className="chatbot-header">
-                    <h3>CareerCraft AI</h3>
+                    <h3>Skillbridge AI</h3>
                     <span>Always Online</span>
                 </div>
 
@@ -97,8 +98,8 @@ const AIChatbot = () => {
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                     />
-                    <button type="submit" disabled={loading}>
-                        {loading ? '...' : '➤'}
+                    <button type="submit" disabled={loading} aria-label="Send message">
+                        <Send size={15} strokeWidth={2.2} />
                     </button>
                 </form>
             </div>

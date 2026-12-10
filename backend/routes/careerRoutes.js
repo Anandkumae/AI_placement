@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const careerController = require('../controllers/careerController');
-const { optionalAuth } = require('../middleware/authMiddleware');
+const { protect, optionalAuth } = require('../middleware/authMiddleware');
 const multer = require('multer');
 const upload = multer({ storage: multer.memoryStorage() });
 
@@ -20,8 +20,12 @@ router.get('/jobs', careerController.getJobs);
 // Route to analyze resume
 router.post('/resume/analyze', upload.single('resume'), careerController.analyzeResume);
 
-// Route to get assessment history (returns empty array for guests)
-router.get('/history', careerController.getHistory);
+// Personalized authenticated candidate progress & history routes
+router.get('/history', protect, careerController.getHistory);
+router.get('/progress-summary', protect, careerController.getProgressSummary);
+router.get('/mistakes', protect, careerController.getMistakes);
+router.post('/mistakes/:id/explain', protect, careerController.explainMistake);
+router.patch('/mistakes/:id/resolve', protect, careerController.resolveMistake);
 
 // Routes for Mock Interview
 router.post('/interview/start', careerController.startInterview);
@@ -48,14 +52,15 @@ router.post('/salary-insight', careerController.getSalaryInsight);
 // Route for Networking Outreach
 router.post('/outreach', careerController.generateOutreach);
 
-// Route for Skill Quiz
+// Routes for Skill Quiz & Personalized Mistake Tracking
 router.post('/skill-quiz', careerController.generateSkillQuiz);
+router.post('/skill-quiz/submit', protect, careerController.submitSkillQuiz);
 
 // Route for AI Job Match Score
 router.post('/job-match', careerController.getJobMatchScore);
 
 // Route for AI Resume Content Suggestions
-router.post('/resume/suggestions', careerController.getResumeSuggestions);
+router.post('/resume/suggestions', protect, careerController.getResumeSuggestions);
 
 // Route for AI Salary Negotiation Simulator
 router.post('/negotiation-simulator', careerController.negotiationSimulator);

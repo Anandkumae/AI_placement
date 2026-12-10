@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { WifiOff } from 'lucide-react';
 import './NetworkStatus.css';
 
 const NetworkStatus = () => {
@@ -11,7 +12,6 @@ const NetworkStatus = () => {
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
 
-    // Cleanup on unmount
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
@@ -22,7 +22,10 @@ const NetworkStatus = () => {
 
   return (
     <div className="network-status-banner">
-      ⚠️ No Internet Connection. Please check your connection.
+      <span className="icon-inline">
+        <WifiOff size={16} />
+        <span>No Internet Connection. Please check your connection.</span>
+      </span>
     </div>
   );
 };

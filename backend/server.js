@@ -53,7 +53,7 @@ connectDB()
 
 // Health Check Route
 app.get('/', (req, res) => {
-    res.json({ status: 'ok', message: 'CareerCraft API is running...' });
+    res.json({ status: 'ok', message: 'Skillbridge API is running...' });
 });
 
 // Import Routes

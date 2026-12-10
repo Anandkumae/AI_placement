@@ -59,7 +59,7 @@ const Chatbot = () => {
         <div className="chatbot-container">
             <div className={`chatbot-window ${isOpen ? 'open' : ''}`}>
                 <div className="chatbot-header">
-                    <h3>CareerCraft AI</h3>
+                    <h3>Skillbridge AI</h3>
                     <button className="close-btn" onClick={toggleChatbot}>—</button>
                 </div>
                 <div className="chatbot-messages">

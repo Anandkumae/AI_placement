@@ -177,7 +177,7 @@ def create_report():
     story.append(Spacer(1, 0.2 * inch))
     
     story.append(Paragraph("AI-POWERED CAREER PATH RECOMMENDATION & SMART B2B RECRUITMENT", title_style))
-    story.append(Paragraph("CareerCraft - The Intelligent Career Compass & Portfolio Ecosystem", subtitle_style))
+    story.append(Paragraph("Skillbridge - The Intelligent Career Compass & Portfolio Ecosystem", subtitle_style))
     story.append(Spacer(1, 0.4 * inch))
     
     story.append(Paragraph("Submitted in partial fulfillment of the requirements<br/>for the award of the degree of", meta_title_style))
@@ -312,9 +312,9 @@ def create_report():
         "confronting graduating college students. Standard academic curriculums often fall behind fast-evolving technical markets, "
         "resulting in a gap between student skills and hiring benchmarks. Simultaneously, B2B recruiters face major delays due to "
         "inefficient screening methods and unverified resume claims.<br/><br/>"
-        "To solve these real-world challenges, this project proposes <b>CareerCraft</b>, a comprehensive AI-powered "
+        "To solve these real-world challenges, this project proposes <b>Skillbridge</b>, a comprehensive AI-powered "
         "Career Guidance and Smart Recruitment platform. Built using <b>React 19, Node.js, Express.js, MongoDB</b>, and powered "
-        "by **Google Gemini AI API**, CareerCraft acts as an all-in-one 'Super App' featuring: (1) An AI Career Assessment chatbot "
+        "by **Google Gemini AI API**, Skillbridge acts as an all-in-one 'Super App' featuring: (1) An AI Career Assessment chatbot "
         "for individual guidance, (2) Step-by-step interactive skill roadmaps, (3) An automated ATS-friendly resume builder and PDF "
         "generator, (4) A 1-Click live developer portfolio generator, (5) A GitHub code analyzer that reviews repositories and "
         "suggests projects, (6) Live technical mock interview practice with AI grading, and (7) A dedicated B2B recruitment portal "
@@ -337,7 +337,7 @@ def create_report():
         "In the current digital era, the technology landscape changes rapidly, introducing new domains like Data Science, "
         "Artificial Intelligence engineering, and Cybersecurity. Graduating engineering students face significant "
         "confusion when choosing their career directions. The lack of structured visual roadmaps, personalized mentorship, "
-        "and feedback-oriented interview tools often leads to high stress and reduced placement success. CareerCraft is "
+        "and feedback-oriented interview tools often leads to high stress and reduced placement success. Skillbridge is "
         "designed specifically to solve this problem by providing a modern, glassmorphism UI ecosystem where students can "
         "get comprehensive, AI-driven guidance."
     )
@@ -354,7 +354,7 @@ def create_report():
     story.append(Paragraph(p_text2, body_style))
     
     story.append(Paragraph("1.3 Core Objectives", h2_style))
-    story.append(Paragraph("The key goals of the CareerCraft system are:", body_style))
+    story.append(Paragraph("The key goals of the Skillbridge system are:", body_style))
     story.append(Paragraph("• <b>Individualized AI Counseling:</b> Enable personalized career counseling through an intelligent advisor chatbot.", bullet_style))
     story.append(Paragraph("• <b>Verified Milestone Tracking:</b> Provide interactive, visual learning paths mapped directly to MongoDB schemas.", bullet_style))
     story.append(Paragraph("• <b>Automated Portfolios:</b> Allow students to generate fully operational, public developer portfolios in a single click.", bullet_style))
@@ -378,7 +378,7 @@ def create_report():
     
     # Comparison Table
     table_data = [
-        [Paragraph("<b>Feature</b>", body_bold), Paragraph("<b>Existing Systems</b>", body_bold), Paragraph("<b>Proposed CareerCraft</b>", body_bold)],
+        [Paragraph("<b>Feature</b>", body_bold), Paragraph("<b>Existing Systems</b>", body_bold), Paragraph("<b>Proposed Skillbridge</b>", body_bold)],
         [Paragraph("Data Integration", body_style), Paragraph("Fragmented across multiple sites", body_style), Paragraph("Unified in a single dashboard database", body_style)],
         [Paragraph("ATS Verification", body_style), Paragraph("Self-proclaimed resume points", body_style), Paragraph("Verified learning milestone data", body_style)],
         [Paragraph("Career Assessment", body_style), Paragraph("Static text questionnaires", body_style), Paragraph("Dynamic AI Chatbot with Gemini API", body_style)],
@@ -416,7 +416,7 @@ def create_report():
     
     story.append(Paragraph("3.1 System Architecture", h2_style))
     story.append(Paragraph(
-        "CareerCraft operates on a three-tier architecture: Presentation Layer (React client with Glassmorphic design), "
+        "Skillbridge operates on a three-tier architecture: Presentation Layer (React client with Glassmorphic design), "
         "Application Logic Layer (Node/Express API routing server), and Data Storage Layer (MongoDB cloud Atlas repository). "
         "External services include the Google Gemini API for natural language assessment and PDF parsing algorithms.",
         body_style
@@ -479,7 +479,7 @@ def create_report():
     
     story.append(Paragraph("5.1 Conclusion", h2_style))
     story.append(Paragraph(
-        "The project <b>CareerCraft (AI-Powered Career Path Recommendation)</b> successfully resolves critical, real-world placement confusion "
+        "The project <b>Skillbridge (AI-Powered Career Path Recommendation)</b> successfully resolves critical, real-world placement confusion "
         "and hiring friction. Graduating students are provided a highly organized roadmap, automated resume/portfolio generation, and AI-driven coaching "
         "that aligns them with corporate industry requirements. At the same time, verified metrics, milestone checking, and skill-matching dossiers "
         "save corporate HR managers up to 80% of screening times. The platform acts as a secure, fast, and highly reliable bridge "
@@ -488,7 +488,7 @@ def create_report():
     ))
     
     story.append(Paragraph("5.2 Future Scope", h2_style))
-    story.append(Paragraph("Future enhancements planned for CareerCraft include:", body_style))
+    story.append(Paragraph("Future enhancements planned for Skillbridge include:", body_style))
     story.append(Paragraph("• <b>Facial Mock Interview Screening:</b> Incorporating face-tracking AI models to assess body language and confidence during interviews.", bullet_style))
     story.append(Paragraph("• <b>Decentralized Verification:</b> Porting student certifications and project profiles onto a secure blockchain network to fully prevent resume forgery.", bullet_style))
     story.append(Paragraph("• <b>Voice-Activated AI Guidance:</b> Implementing next-generation vocal conversational interfaces using advanced text-to-speech architectures.", bullet_style))
@@ -497,7 +497,7 @@ def create_report():
     
     # References
     story.append(Paragraph("REFERENCES", h2_style))
-    story.append(Paragraph("[1] L. Harishganth, Mrs. V. Vidhya, \"CareerCraft: Bridging the Talent Gap via Intelligent Roadmaps and B2B Matchmaking,\" <i>International Journal of Computer Science and Engineering</i>, 2026.", bullet_style))
+    story.append(Paragraph("[1] L. Harishganth, Mrs. V. Vidhya, \"Skillbridge: Bridging the Talent Gap via Intelligent Roadmaps and B2B Matchmaking,\" <i>International Journal of Computer Science and Engineering</i>, 2026.", bullet_style))
     story.append(Paragraph("[2] Google Gemini Developer Documentation, \"Integration Guides and Generative Prompts,\" Google AI Reference Library, 2025.", bullet_style))
     story.append(Paragraph("[3] React 19 and Vite 7 reference guides, \"Optimizing client-side DOM performance in high-interaction web portals,\" 2025.", bullet_style))
     story.append(Paragraph("[4] MongoDB Atlas Guide, \"Structuring relational-style models inside cloud-deployed Document schemas using Mongoose,\" 2024.", bullet_style))

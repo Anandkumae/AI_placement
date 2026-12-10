@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { KeyRound, Mail } from 'lucide-react';
 import api from '../services/api';
-import './Login.css'; // Reuse auth styles
+import './Login.css';
 
 const ForgotPassword = () => {
     const [email, setEmail] = useState('');
@@ -26,20 +27,25 @@ const ForgotPassword = () => {
         <div className="auth-container">
             <div className="auth-card">
                 <div className="auth-header">
-                    <h2>🔑 Forgot Password</h2>
-                    <p>Enter your email and we'll send you a reset link</p>
+                    <h2 className="icon-inline" style={{ justifyContent: 'center' }}>
+                        <KeyRound size={22} />
+                        <span>Forgot Password</span>
+                    </h2>
+                    <p>Enter your email and we will send you a reset link</p>
                 </div>
 
                 {status.message && (
-                    <div className={status.type === 'success' ? 'auth-success' : 'auth-error'}
+                    <div
+                        className={status.type === 'success' ? 'auth-success' : 'auth-error'}
                         style={{
                             padding: '12px 16px',
                             borderRadius: '8px',
                             marginBottom: '1rem',
-                            background: status.type === 'success' ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)',
-                            border: `1px solid ${status.type === 'success' ? '#22c55e' : '#ef4444'}`,
-                            color: status.type === 'success' ? '#4ade80' : '#f87171'
-                        }}>
+                            background: status.type === 'success' ? 'rgba(5, 150, 105, 0.12)' : 'rgba(220, 38, 38, 0.12)',
+                            border: `1px solid ${status.type === 'success' ? 'var(--accent)' : '#dc2626'}`,
+                            color: status.type === 'success' ? 'var(--accent)' : '#dc2626'
+                        }}
+                    >
                         {status.message}
                     </div>
                 )}
@@ -56,8 +62,9 @@ const ForgotPassword = () => {
                                 required
                             />
                         </div>
-                        <button type="submit" className="auth-btn" disabled={loading}>
-                            {loading ? 'Sending...' : 'Send Reset Link 📧'}
+                        <button type="submit" className="auth-btn icon-inline" style={{ justifyContent: 'center' }} disabled={loading}>
+                            <Mail size={16} />
+                            <span>{loading ? 'Sending...' : 'Send Reset Link'}</span>
                         </button>
                     </form>
                 )}

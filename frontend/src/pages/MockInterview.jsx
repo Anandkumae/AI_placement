@@ -1,6 +1,8 @@
 // src/pages/MockInterview.jsx
 
 import React, { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { Volume2, Mic, Square, Bookmark, ArrowRight } from 'lucide-react';
 import './MockInterview.css';
 
 const careerRoles = [
@@ -26,10 +28,7 @@ const MockInterview = () => {
   const [customRole, setCustomRole] = useState('');
   const [currentQuestion, setCurrentQuestion] = useState('');
   const [userAnswer, setUserAnswer] = useState('');
-  
-  // 1. CHANGED: Feedback is now an object, not just a string
   const [feedbackData, setFeedbackData] = useState(null);
-  
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [interviewStarted, setInterviewStarted] = useState(false);
@@ -108,7 +107,7 @@ const MockInterview = () => {
       if (response.success && response.question) {
         setCurrentQuestion(response.question);
         setSessionHistory([{ question: response.question }]);
-        speakText(response.question); // Automatically speak the first question
+        speakText(response.question);
       } else {
         throw new Error('Failed to get interview question');
       }
@@ -122,10 +121,9 @@ const MockInterview = () => {
 
   const speakText = (text) => {
     if ('speechSynthesis' in window) {
-      // Cancel any ongoing speech
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.9; // Slightly slower for clarity
+      utterance.rate = 0.9;
       utterance.pitch = 1;
       window.speechSynthesis.speak(utterance);
     }
@@ -166,7 +164,7 @@ const MockInterview = () => {
       if (response.success && response.question) {
         setCurrentQuestion(response.question);
         setSessionHistory((prev) => [...prev, { question: response.question }]);
-        speakText(response.question); // Speak the next question
+        speakText(response.question);
       } else {
         throw new Error('Failed to get next question');
       }
@@ -234,19 +232,21 @@ const MockInterview = () => {
                   className="speak-btn"
                   title="Hear question"
                 >
-                  🔊 Re-play Question
+                  <Volume2 size={16} />
+                  <span>Re-play Question</span>
                 </button>
               </div>
 
               <div className="answer-section">
-                <div className="answer-header" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem'}}>
+                <div className="answer-header" style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.25rem'}}>
                     <label htmlFor="user-answer">Your Answer:</label>
                     <button 
                         onClick={toggleRecording} 
                         className={`record-btn ${isRecording ? 'recording' : ''}`}
                         title={isRecording ? 'Stop Recording' : 'Start Recording'}
                     >
-                        {isRecording ? '🛑 Stop Recording' : '🎤 Use Voice Answer'}
+                        {isRecording ? <Square size={14} /> : <Mic size={15} />}
+                        <span>{isRecording ? 'Stop Recording' : 'Use Voice Answer'}</span>
                     </button>
                 </div>
                 <textarea
@@ -267,7 +267,6 @@ const MockInterview = () => {
             </div>
           )}
 
-          {/* 4. CHANGED: Render formatted feedback (Score, Suggestions, Ideal Answer) */}
           {feedbackData && (
             <div className="feedback-section">
               <div className="feedback-header">
@@ -289,6 +288,19 @@ const MockInterview = () => {
                   <h4>Ideal Answer:</h4>
                   <p>{feedbackData.ideal_answer}</p>
                 </div>
+
+                {feedbackData.mistakeSaved && (
+                  <div className="mistake-saved-banner">
+                    <span className="icon-inline">
+                      <Bookmark size={16} />
+                      <span>Saved to your Mistakes Hub so you can review and practice this answer later.</span>
+                    </span>
+                    <Link to="/my-progress" className="mistake-saved-link">
+                      <span>Open Mistakes Hub</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                )}
               </div>
 
               <button onClick={getNextQuestion} className="next-question-btn" disabled={isLoading}>

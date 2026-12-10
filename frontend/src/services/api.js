@@ -154,9 +154,69 @@ export const generateOutreach = async (targetRole, purpose) => {
     }
 };
 
-export const generateSkillQuiz = async (topic) => {
+export const generateSkillQuiz = async (topic, focusMistakes = false) => {
     try {
-        const response = await api.post('/career/skill-quiz', { topic });
+        const response = await api.post('/career/skill-quiz', { topic, focusMistakes });
+        return response.data;
+    } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+    }
+};
+
+export const submitSkillQuiz = async (topic, quiz, answers) => {
+    try {
+        const response = await api.post('/career/skill-quiz/submit', { topic, quiz, answers });
+        return response.data;
+    } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+    }
+};
+
+export const getProgressSummary = async () => {
+    try {
+        const response = await api.get('/career/progress-summary');
+        return response.data;
+    } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+    }
+};
+
+export const getMistakes = async (status = 'all', topic = '') => {
+    try {
+        const response = await api.get('/career/mistakes', { params: { status, topic } });
+        return response.data;
+    } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+    }
+};
+
+export const explainMistake = async (id, refresh = false) => {
+    try {
+        const response = await api.post(`/career/mistakes/${id}/explain`, { refresh });
+        return response.data;
+    } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+    }
+};
+
+export const resolveMistake = async (id, resolved) => {
+    try {
+        const response = await api.patch(`/career/mistakes/${id}/resolve`, { resolved });
+        return response.data;
+    } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+    }
+};
+
+export const getCandidates = async () => {
+    try {
+        const response = await api.get('/auth/candidates');
         return response.data;
     } catch (error) {
         console.error('API Error:', error);

@@ -2,27 +2,26 @@
 
 .negotiation-simulator-page {
   min-height: 100vh;
-  padding: 4rem 5%;
-  background: #12121e;
+  padding: 3rem 5%;
+  background: var(--bg-canvas);
   font-family: 'Inter', sans-serif;
-  color: #e0e0e0;
+  color: var(--text-primary);
 }
 
 .negotiation-header {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
 }
 
 .negotiation-header h1 {
-  font-size: 3rem;
-  color: #fff;
-  text-shadow: 0 0 15px rgba(130, 88, 220, 0.4);
+  font-size: 2.4rem;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
 .negotiation-header p {
-  color: #a0a0c0;
-  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
 }
 
 .negotiation-layout {
@@ -35,16 +34,15 @@
 
 .setup-card {
   padding: 2rem;
-  border-radius: 20px;
-  background: rgba(30, 30, 46, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .setup-card h2 {
   margin-top: 0;
-  color: #c4a7ff;
+  color: var(--accent-secondary);
   margin-bottom: 1.5rem;
 }
 
@@ -57,20 +55,20 @@
 .setup-form .form-group label {
   display: block;
   margin-bottom: 0.5rem;
-  font-weight: 500;
-  color: #b0b0d0;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .setup-form .form-group input {
   width: 100%;
   padding: 0.8rem 1rem;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(130, 88, 220, 0.3);
-  color: #fff;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
   font-size: 1rem;
   outline: none;
-  transition: all 0.3s;
+  transition: all 0.2s;
 }
 
 .setup-form .form-group input:focus {
@@ -101,18 +99,17 @@
   display: flex;
   flex-direction: column;
   height: 600px;
-  border-radius: 20px;
-  background: rgba(30, 30, 46, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
 }
 
 .chat-header {
   padding: 1rem 1.5rem;
-  background: rgba(0, 0, 0, 0.2);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -120,7 +117,7 @@
 
 .recruiter-info h3 {
   margin: 0;
-  color: #fff;
+  color: var(--text-primary);
   font-size: 1.1rem;
 }
 
@@ -190,9 +187,9 @@
 }
 
 .chat-input-area {
-  padding: 1.5rem;
-  background: rgba(0, 0, 0, 0.2);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.25rem;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
 }
 
 .chat-input-form {
@@ -202,18 +199,17 @@
 
 .chat-input-form input {
   flex: 1;
-  padding: 1rem;
+  padding: 0.9rem 1rem;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #fff;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
   outline: none;
   font-size: 1rem;
 }
 
 .chat-input-form input:focus {
-  border-color: #8258dc;
-  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent-secondary);
 }
 
 .send-btn {

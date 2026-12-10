@@ -2,7 +2,7 @@
     padding: 2rem;
     max-width: 1200px;
     margin: 0 auto;
-    color: #e0e0e0;
+    color: var(--text-primary);
     min-height: 100vh;
 }
 
@@ -11,11 +11,9 @@
     margin-bottom: 3rem;
 }
 
-.page-header h1 {
-    font-size: 2.5rem;
-    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.cover-letter-page .page-header h1 {
+    font-size: 2.4rem;
+    color: var(--text-primary);
     margin-bottom: 0.5rem;
 }
 
@@ -33,12 +31,11 @@
 }
 
 .input-section {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
+    background: var(--bg-surface);
     padding: 2rem;
     border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
 }
 
 .form-group {
@@ -48,42 +45,41 @@
 .form-group label {
     display: block;
     margin-bottom: 0.5rem;
-    color: #4facfe;
-    font-weight: 500;
+    color: var(--text-primary);
+    font-weight: 600;
 }
 
 .form-group select, .form-group input, .form-group textarea {
     width: 100%;
     padding: 0.8rem;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    color: white;
+    color: var(--text-primary);
     font-size: 1rem;
     outline: none;
-    transition: border-color 0.3s;
+    transition: border-color 0.2s;
 }
 
 .form-group select:focus, .form-group input:focus, .form-group textarea:focus {
-    border-color: #00f2fe;
+    border-color: var(--accent);
 }
 
 .generate-btn {
     width: 100%;
     padding: 1rem;
-    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    background: var(--accent);
     border: none;
     border-radius: 8px;
-    color: #0f172a;
+    color: #ffffff;
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: background-color 0.2s;
 }
 
 .generate-btn:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+    background: var(--accent-hover);
 }
 
 .generate-btn:disabled {

@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Building2, Link2, CheckCircle2 } from 'lucide-react';
+import { getCandidates } from '../services/api';
 import './HRDashboard.css';
 
-// Mock data for the Hackathon Demo
 const mockCandidates = [
     {
         id: 1,
@@ -53,15 +54,35 @@ const HRDashboard = () => {
     const [candidates, setCandidates] = useState(mockCandidates);
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedRole, setSelectedRole] = useState('All');
-
     const [requestedCandidates, setRequestedCandidates] = useState({});
+
+    useEffect(() => {
+        getCandidates()
+            .then((res) => {
+                if (res.success && Array.isArray(res.candidates) && res.candidates.length > 0) {
+                    const mapped = res.candidates.map((c) => ({
+                        id: c.id,
+                        name: c.name,
+                        role: c.completedModules?.length ? 'Roadmap Learner' : 'Candidate',
+                        matchScore: Math.min(60 + Math.round((c.avgScore || 0) * 0.4), 99),
+                        githubScore: c.points >= 300 ? 'A+' : 'A',
+                        interviewScore: `${Math.max(Math.round((c.avgScore || 70) / 10), 1)}/10`,
+                        skills: (c.badges || []).slice(0, 4),
+                        status: `${c.points} XP · ${c.assessmentsCount || 0} Assessments`,
+                        hash: `USR-${c.id}`,
+                    }));
+                    setCandidates([...mapped, ...mockCandidates]);
+                }
+            })
+            .catch(() => {});
+    }, []);
 
     const handleSearch = (e) => setSearchTerm(e.target.value);
     const handleRoleFilter = (e) => setSelectedRole(e.target.value);
 
     const handleRequestInterview = (id, name) => {
         setRequestedCandidates(prev => ({...prev, [id]: true}));
-        alert(`✅ Interview Request successfully sent to ${name} via secure Blockchain contract!`);
+        alert(`Interview request sent to ${name}.`);
     };
 
     const filteredCandidates = candidates.filter(c => {
@@ -73,11 +94,13 @@ const HRDashboard = () => {
 
     return (
         <div className="hr-dashboard-page">
-            {/* HR Sidebar / Header */}
             <header className="hr-header">
                 <div className="hr-header-content">
-                    <h1>🏢 CareerCraft B2B Recruiter Portal</h1>
-                    <p>Discover top 1% tech talent vetted by AI. Verified via Blockchain.</p>
+                    <h1>
+                        <Building2 size={28} />
+                        <span>Skillbridge B2B Recruiter Portal</span>
+                    </h1>
+                    <p>Discover top tech talent vetted by AI assessment and interview metrics.</p>
                 </div>
                 <div className="hr-stats-row">
                     <div className="hr-stat-box glass">
@@ -86,16 +109,15 @@ const HRDashboard = () => {
                     </div>
                     <div className="hr-stat-box glass">
                         <h3>AI Vetted</h3>
-                        <p className="stat-number" style={{color: '#00ff88'}}>856</p>
+                        <p className="stat-number" style={{color: 'var(--accent)'}}>856</p>
                     </div>
                     <div className="hr-stat-box glass">
                         <h3>Hired This Month</h3>
-                        <p className="stat-number" style={{color: '#00d4ff'}}>42</p>
+                        <p className="stat-number" style={{color: 'var(--accent-secondary)'}}>42</p>
                     </div>
                 </div>
             </header>
 
-            {/* Main Content Area */}
             <div className="hr-main-content">
                 <div className="hr-filters glass">
                     <input 
@@ -149,19 +171,20 @@ const HRDashboard = () => {
                             </div>
 
                             <div className="candidate-footer">
-                                <div className="web3-badge" title="Web3 Blockchain Verification Hash">
-                                    ⛓️ {candidate.hash}
+                                <div className="web3-badge" title="Verification Hash">
+                                    <Link2 size={13} />
+                                    <span>{candidate.hash}</span>
                                 </div>
                                 <button 
-                                    className="hire-btn" 
+                                    className={`hire-btn ${requestedCandidates[candidate.id] ? 'requested' : ''}`} 
                                     onClick={() => handleRequestInterview(candidate.id, candidate.name)}
                                     disabled={requestedCandidates[candidate.id]}
-                                    style={{
-                                        background: requestedCandidates[candidate.id] ? '#2ea44f' : '#8b5cf6',
-                                        cursor: requestedCandidates[candidate.id] ? 'not-allowed' : 'pointer'
-                                    }}
                                 >
-                                    {requestedCandidates[candidate.id] ? 'Requested ✅' : 'Request Interview'}
+                                    {requestedCandidates[candidate.id] ? (
+                                        <><CheckCircle2 size={15} /><span>Requested</span></>
+                                    ) : (
+                                        'Request Interview'
+                                    )}
                                 </button>
                             </div>
                         </div>

@@ -427,10 +427,10 @@
 }
 
 .sugg-tab {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #9090b0;
-    padding: 8px 20px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 8px 18px;
     border-radius: 20px;
     font-size: 0.88rem;
     font-weight: 600;
@@ -440,26 +440,25 @@
 }
 
 .sugg-tab:hover {
-    background: rgba(130, 88, 220, 0.12);
-    border-color: rgba(130, 88, 220, 0.4);
-    color: #c4a7ff;
+    background: var(--accent-soft);
+    border-color: var(--accent-secondary);
+    color: var(--text-primary);
 }
 
 .sugg-tab.active {
-    background: linear-gradient(135deg, rgba(130, 88, 220, 0.3), rgba(0, 212, 255, 0.2));
-    border-color: #8258dc;
+    background: var(--accent-secondary);
+    border-color: var(--accent-secondary);
     color: #fff;
-    box-shadow: 0 0 14px rgba(130, 88, 220, 0.3);
 }
 
 /* Context Textarea */
 .sugg-context-input {
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 1rem 1.2rem;
-    color: #e0e0e0;
-    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-size: 0.92rem;
     font-family: inherit;
     resize: vertical;
     width: 100%;
@@ -533,7 +532,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #7070a0;
+    color: var(--text-muted);
     margin-bottom: 1rem;
 }
 
@@ -550,24 +549,22 @@
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 14px 16px;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    transition: background 0.2s, border-color 0.2s;
     position: relative;
 }
 
 .sugg-item:hover {
-    background: rgba(130, 88, 220, 0.08);
-    border-color: rgba(130, 88, 220, 0.3);
-    transform: translateX(4px);
+    border-color: var(--accent-secondary);
 }
 
 .sugg-item.copied {
-    background: rgba(0, 230, 118, 0.08);
-    border-color: rgba(0, 230, 118, 0.3);
+    background: var(--accent-soft);
+    border-color: var(--accent);
 }
 
 .sugg-bullet-icon {
@@ -578,14 +575,14 @@
 
 .sugg-text {
     flex: 1;
-    color: #d0d0f0;
-    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-size: 0.92rem;
     line-height: 1.55;
 }
 
 .sugg-copy-hint {
-    font-size: 0.68rem;
-    color: #5a5a78;
+    font-size: 0.72rem;
+    color: var(--text-muted);
     white-space: nowrap;
     align-self: center;
     flex-shrink: 0;
@@ -593,7 +590,7 @@
 }
 
 .sugg-item.copied .sugg-copy-hint {
-    color: #00e676;
+    color: var(--accent);
     font-weight: 600;
 }
 

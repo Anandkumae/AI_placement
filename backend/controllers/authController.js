@@ -5,7 +5,7 @@ const nodemailer = require('nodemailer');
 
 // Generate JWT
 const generateToken = (id) => {
-    return jwt.sign({ id }, process.env.JWT_SECRET || 'careercraft_secret_key_123', {
+    return jwt.sign({ id }, process.env.JWT_SECRET || 'skillbridge_secret_key_123', {
         expiresIn: '30d'
     });
 };
@@ -15,7 +15,7 @@ const generateToken = (id) => {
 // @access  Public
 exports.register = async (req, res) => {
     try {
-        const { name, email, password } = req.body;
+        const { name, email, password, role } = req.body;
 
         // Check if user exists
         const userExists = await User.findByEmail(email);
@@ -27,7 +27,8 @@ exports.register = async (req, res) => {
         const user = await User.create({
             name,
             email,
-            password
+            password,
+            role
         });
 
         if (user) {
@@ -42,13 +43,13 @@ exports.register = async (req, res) => {
                 });
 
                 const mailOptions = {
-                    from: `"CareerCraft Team" <${process.env.EMAIL_USER}>`,
+                    from: `"Skillbridge Team" <${process.env.EMAIL_USER}>`,
                     to: user.email,
-                    subject: '🎉 Welcome to CareerCraft! Your Journey Begins Now',
+                    subject: '🎉 Welcome to Skillbridge! Your Journey Begins Now',
                     html: `
                         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; background: #0a192f; color: #e0e0e0; padding: 40px; border-radius: 12px; border: 1px solid #00e676;">
                             <h2 style="color: #00e676;">Welcome aboard, ${user.name}! 🚀</h2>
-                            <p>We are thrilled to have you join <strong>CareerCraft</strong>.</p>
+                            <p>We are thrilled to have you join <strong>Skillbridge</strong>.</p>
                             <p>Get ready to explore AI-personalized roadmaps, ace your interviews, and build a resume that stands out.</p>
                             <div style="background: #112240; padding: 20px; border-radius: 8px; margin: 20px 0;">
                                 <h3 style="color: #64ffda; margin-top: 0;">What's Next?</h3>
@@ -60,9 +61,9 @@ exports.register = async (req, res) => {
                             </div>
                             <p>Let's craft your dream career together!</p>
                             <br/>
-                            <p style="color: #999;">Best Regards,<br/>The CareerCraft Team</p>
+                            <p style="color: #999;">Best Regards,<br/>The Skillbridge Team</p>
                             <hr style="border-color: #333; margin-top: 30px;" />
-                            <p style="color: #666; font-size: 12px; text-align: center;">© 2026 CareerCraft — Hindustan Institute of Technology</p>
+                            <p style="color: #666; font-size: 12px; text-align: center;">© 2026 Skillbridge — Hindustan Institute of Technology</p>
                         </div>
                     `
                 };
@@ -75,8 +76,15 @@ exports.register = async (req, res) => {
             res.status(201).json({
                 success: true,
                 _id: user._id,
+                id: user.id,
                 name: user.name,
                 email: user.email,
+                role: user.role,
+                points: user.points,
+                streak: user.streak,
+                badges: user.badges,
+                completedModules: user.completedModules,
+                lastLogin: user.lastLogin,
                 token: generateToken(user._id)
             });
         }
@@ -99,8 +107,15 @@ exports.login = async (req, res) => {
             res.json({
                 success: true,
                 _id: user._id,
+                id: user.id,
                 name: user.name,
                 email: user.email,
+                role: user.role,
+                points: user.points,
+                streak: user.streak,
+                badges: user.badges,
+                completedModules: user.completedModules,
+                lastLogin: user.lastLogin,
                 token: generateToken(user._id)
             });
         } else {
@@ -237,12 +252,12 @@ exports.forgotPassword = async (req, res) => {
         });
 
         const mailOptions = {
-            from: `"CareerCraft" <${process.env.EMAIL_USER}>`,
+            from: `"Skillbridge" <${process.env.EMAIL_USER}>`,
             to: user.email,
-            subject: '🔑 CareerCraft - Password Reset Request',
+            subject: '🔑 Skillbridge - Password Reset Request',
             html: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; background: #0a192f; color: #e0e0e0; padding: 40px; border-radius: 12px; border: 1px solid #00e676;">
-                    <h2 style="color: #00e676;">CareerCraft Password Reset</h2>
+                    <h2 style="color: #00e676;">Skillbridge Password Reset</h2>
                     <p>Hi <strong>${user.name}</strong>,</p>
                     <p>You requested to reset your password. Click the button below within <strong>1 hour</strong>:</p>
                     <div style="text-align: center; margin: 30px 0;">
@@ -250,7 +265,7 @@ exports.forgotPassword = async (req, res) => {
                     </div>
                     <p style="color: #999; font-size: 13px;">If you didn't request this, just ignore this email. This link expires in 1 hour.</p>
                     <hr style="border-color: #333;" />
-                    <p style="color: #666; font-size: 12px;">© 2026 CareerCraft — Hindustan Institute of Technology</p>
+                    <p style="color: #666; font-size: 12px;">© 2026 Skillbridge — Hindustan Institute of Technology</p>
                 </div>
             `
         };
@@ -294,6 +309,18 @@ exports.resetPassword = async (req, res) => {
         });
 
         res.json({ success: true, message: 'Password reset successfully! You can now log in.' });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// @desc    Get registered candidates for Recruiter/HR portal
+// @route   GET /api/auth/candidates
+// @access  Private (recruiter, admin)
+exports.getCandidates = async (req, res) => {
+    try {
+        const candidates = await User.findCandidates();
+        res.json({ success: true, candidates });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }

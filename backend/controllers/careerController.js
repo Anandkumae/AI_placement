@@ -1,13 +1,22 @@
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 const Assessment = require("../models/Assessment");
+const LearningAttempt = require("../models/LearningAttempt");
+const Mistake = require("../models/Mistake");
+const User = require("../models/User");
+
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+
+const getGeminiModel = () => {
+    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+    return genAI.getGenerativeModel({ model: GEMINI_MODEL });
+};
 
 exports.getRecommendations = async (req, res) => {
     try {
         const { skills, interests } = req.body;
         
         // Initialize Gemini API
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             As a career counselor, analyze the following user profile and provide career recommendations.
@@ -62,8 +71,7 @@ exports.chat = async (req, res) => {
         const { message, history } = req.body;
         
         // Initialize Gemini API
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         // Gemini requires the history to start with a 'user' message
         const chatHistory = (history || []).filter(h => h.text).map(h => ({
@@ -160,8 +168,7 @@ exports.analyzeResume = async (req, res) => {
             return res.status(400).json({ success: false, message: 'No resume file uploaded.' });
         }
 
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             You are an expert career coach and resume reviewer.
@@ -216,9 +223,8 @@ exports.analyzeResume = async (req, res) => {
 
 exports.getHistory = async (req, res) => {
     try {
-        // If no user (guest), return empty history
         if (!req.user) {
-            return res.json({ success: true, assessments: [] });
+            return res.status(401).json({ success: false, message: 'Authentication required' });
         }
         const assessments = await Assessment.findByUser(req.user._id);
         res.json({ success: true, assessments });
@@ -231,8 +237,7 @@ exports.getHistory = async (req, res) => {
 exports.startInterview = async (req, res) => {
     try {
         const { targetRole, history } = req.body;
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             You are a professional technical interviewer for a "${targetRole}" role.
@@ -255,8 +260,7 @@ exports.startInterview = async (req, res) => {
 exports.submitAnswer = async (req, res) => {
     try {
         const { targetRole, question, answer } = req.body;
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             Evaluate this interview answer for a "${targetRole}" role.
@@ -277,7 +281,45 @@ exports.submitAnswer = async (req, res) => {
         const jsonMatch = text.match(/\{[\s\S]*\}/);
         const data = jsonMatch ? JSON.parse(jsonMatch[0]) : { success: false, message: "Failed to parse feedback" };
 
-        res.json(data);
+        let mistakeSaved = false;
+        if (req.user && data && data.score !== undefined) {
+            try {
+                const rawScore = Number(data.score) || 0;
+                const normalizedScore = Math.min(Math.max(rawScore, 0), 10) * 10;
+                const attempt = await LearningAttempt.create({
+                    user: req.user._id,
+                    attemptType: 'interview',
+                    topic: targetRole,
+                    score: normalizedScore,
+                    totalQuestions: 1,
+                    details: [{
+                        question,
+                        userAnswer: answer,
+                        score: rawScore,
+                        feedback: data.feedback || [],
+                        idealAnswer: data.ideal_answer || '',
+                    }],
+                });
+
+                if (rawScore < 7) {
+                    await Mistake.create({
+                        user: req.user._id,
+                        attemptId: attempt.id,
+                        sourceType: 'interview',
+                        topic: targetRole,
+                        question,
+                        userAnswer: answer,
+                        correctAnswer: data.ideal_answer || '',
+                        explanation: Array.isArray(data.feedback) ? data.feedback.join(' ') : String(data.feedback || ''),
+                    });
+                    mistakeSaved = true;
+                }
+            } catch (dbErr) {
+                console.error('Interview Progress Save Error:', dbErr);
+            }
+        }
+
+        res.json({ ...data, mistakeSaved });
     } catch (error) {
         console.error('Interview Feedback Error:', error);
         res.status(500).json({ success: false, message: error.message });
@@ -287,8 +329,7 @@ exports.submitAnswer = async (req, res) => {
 exports.generateCoverLetter = async (req, res) => {
     try {
         const { targetRole, resumeContent } = req.body;
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             You are a professional hiring manager. Create a high-quality, persuasive cover letter for a candidate.
@@ -316,8 +357,7 @@ exports.generateCoverLetter = async (req, res) => {
 exports.generateStudyPlan = async (req, res) => {
     try {
         const { targetRole, missingSkills } = req.body;
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             A candidate wants to become a "${targetRole}" but lacks these skills: "${missingSkills.join(', ')}".
@@ -354,8 +394,7 @@ exports.generateStudyPlan = async (req, res) => {
 
 exports.getDailyTip = async (req, res) => {
     try {
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             Give a single, powerful career advice or job market insight for a tech student in 2026.
@@ -377,8 +416,7 @@ exports.getDailyTip = async (req, res) => {
 exports.generateVideoScript = async (req, res) => {
     try {
         const { targetRole, skills } = req.body;
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             Generate a professional 60-second video resume script for a candidate applying for: "${targetRole}".
@@ -410,8 +448,7 @@ exports.generateVideoScript = async (req, res) => {
 exports.getCompanyCheatSheet = async (req, res) => {
     try {
         const { companyName, targetRole } = req.body;
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             You are an expert interview coach. Generate an "Interview Cheat Sheet" for a candidate interviewing at "${companyName}" for the role of "${targetRole}".
@@ -437,8 +474,7 @@ exports.getCompanyCheatSheet = async (req, res) => {
 exports.getSalaryInsight = async (req, res) => {
     try {
         const { targetRole, location } = req.body;
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             Act as a Compensation Expert. Provide salary insights for "${targetRole}" in "${location}".
@@ -464,8 +500,7 @@ exports.getSalaryInsight = async (req, res) => {
 exports.generateOutreach = async (req, res) => {
     try {
         const { targetRole, purpose } = req.body;
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             Act as a Networking Expert. Write a professional outreach message for a candidate interested in a "${targetRole}" role.
@@ -491,21 +526,31 @@ exports.generateOutreach = async (req, res) => {
 
 exports.generateSkillQuiz = async (req, res) => {
     try {
-        const { topic } = req.body;
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const { topic, focusMistakes } = req.body;
+        const model = getGeminiModel();
+
+        let weakContext = '';
+        if (focusMistakes && req.user) {
+            const pastMistakes = await Mistake.findByUser(req.user._id, { status: 'unresolved', topic });
+            if (pastMistakes.length > 0) {
+                const sample = pastMistakes.slice(0, 4).map((m, i) => `${i + 1}. ${m.question}`).join('\n');
+                weakContext = `\nFocus specifically on reinforcing concepts from these past mistakes made by the candidate:\n${sample}\n`;
+            }
+        }
 
         const prompt = `
             Generate a technical MCQ quiz on the topic: "${topic}".
+            ${weakContext}
             Provide exactly 5 questions.
-            Each question must have 4 options and 1 correct answer.
+            Each question must have 4 options, 1 correct answer, and a brief 1-2 sentence explanation.
             Return ONLY a valid JSON array of objects with this structure:
             [
               {
                 "id": 1,
                 "question": "...",
                 "options": ["A", "B", "C", "D"],
-                "correctAnswer": "index of correct option (0-3)"
+                "correctAnswer": 0,
+                "explanation": "Brief explanation of why this option is correct."
               }
             ]
             Do not include markdown backticks.
@@ -532,8 +577,7 @@ exports.generateSkillQuiz = async (req, res) => {
 exports.getJobMatchScore = async (req, res) => {
     try {
         const { mySkills, jobDescription } = req.body;
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const prompt = `
             You are an expert ATS (Applicant Tracking System) and career coach.
@@ -575,8 +619,7 @@ exports.getResumeSuggestions = async (req, res) => {
             return res.status(400).json({ success: false, message: 'targetRole and section are required.' });
         }
 
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+        const model = getGeminiModel();
 
         const prompt = `
             You are an expert resume writer and career coach.
@@ -615,8 +658,7 @@ exports.negotiationSimulator = async (req, res) => {
             return res.status(500).json({ success: false, message: 'API key not configured' });
         }
 
-        const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-        const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+        const model = getGeminiModel();
 
         const systemContext = `
             You are a tough, realistic, but professional HR Recruiter for a company named "${company}".
@@ -647,5 +689,211 @@ exports.negotiationSimulator = async (req, res) => {
     } catch (error) {
         console.error('Negotiation Simulator Error:', error);
         res.status(500).json({ success: false, message: 'Failed to generate recruiter response' });
+    }
+};
+
+// @desc    Submit Skill Quiz answers, save attempt, record mistakes, and award XP
+// @route   POST /api/career/skill-quiz/submit
+// @access  Private
+exports.submitSkillQuiz = async (req, res) => {
+    try {
+        const { topic, quiz, answers } = req.body;
+
+        if (!topic || !Array.isArray(quiz) || quiz.length === 0) {
+            return res.status(400).json({ success: false, message: 'Topic and quiz questions are required.' });
+        }
+
+        let correctCount = 0;
+        const review = [];
+        const mistakePayloads = [];
+
+        quiz.forEach((q, idx) => {
+            const options = Array.isArray(q.options) ? q.options : [];
+            const userIdx = answers && answers[idx] !== undefined ? Number(answers[idx]) : -1;
+            const correctIdx = Number(q.correctAnswer);
+            const isCorrect = userIdx === correctIdx;
+
+            if (isCorrect) correctCount += 1;
+
+            const userAnswerText = options[userIdx] !== undefined ? options[userIdx] : 'No answer selected';
+            const correctAnswerText = options[correctIdx] !== undefined ? options[correctIdx] : String(q.correctAnswer);
+            const explanation = q.explanation || `The correct answer is "${correctAnswerText}".`;
+
+            review.push({
+                question: q.question,
+                options,
+                userAnswerIndex: userIdx,
+                userAnswerText,
+                correctAnswerIndex: correctIdx,
+                correctAnswerText,
+                isCorrect,
+                explanation,
+            });
+
+            if (!isCorrect) {
+                mistakePayloads.push({
+                    user: req.user._id,
+                    sourceType: 'quiz',
+                    topic,
+                    question: q.question,
+                    userAnswer: userAnswerText,
+                    correctAnswer: correctAnswerText,
+                    explanation,
+                });
+            }
+        });
+
+        const score = Math.round((correctCount / quiz.length) * 100);
+        const attempt = await LearningAttempt.create({
+            user: req.user._id,
+            attemptType: 'quiz',
+            topic,
+            score,
+            totalQuestions: quiz.length,
+            details: review,
+        });
+
+        const mistakesCreated = await Mistake.createMany(
+            mistakePayloads.map((m) => ({ ...m, attemptId: attempt.id }))
+        );
+
+        const pointsAwarded = score >= 80 ? 200 : 50;
+        const nextBadges = [...(req.user.badges || ['Newcomer 🎯'])];
+        const badge = `${topic} Master 🏅`;
+        if (score >= 80 && !nextBadges.includes(badge)) {
+            nextBadges.push(badge);
+        }
+
+        const updatedUser = await User.updateById(req.user._id, {
+            points: (req.user.points || 0) + pointsAwarded,
+            badges: nextBadges,
+            lastLogin: new Date(),
+        });
+
+        res.json({
+            success: true,
+            score,
+            correctCount,
+            totalQuestions: quiz.length,
+            review,
+            mistakesCreated: mistakesCreated.length,
+            pointsAwarded,
+            updatedUser,
+        });
+    } catch (error) {
+        console.error('Submit Quiz Error:', error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// @desc    Get personalized progress & learning summary for logged-in candidate
+// @route   GET /api/career/progress-summary
+// @access  Private
+exports.getProgressSummary = async (req, res) => {
+    try {
+        const [assessments, attemptsSummary, recentAttempts, mistakesSummary] = await Promise.all([
+            Assessment.findByUser(req.user._id),
+            LearningAttempt.getSummaryByUser(req.user._id),
+            LearningAttempt.findByUser(req.user._id, 10),
+            Mistake.getSummaryByUser(req.user._id),
+        ]);
+
+        res.json({
+            success: true,
+            assessmentsCount: assessments.length,
+            completedModulesCount: (req.user.completedModules || []).length,
+            completedModules: req.user.completedModules || [],
+            attemptsSummary,
+            recentAttempts,
+            mistakesSummary,
+        });
+    } catch (error) {
+        console.error('Progress Summary Error:', error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// @desc    Get logged-in candidate's mistakes
+// @route   GET /api/career/mistakes
+// @access  Private
+exports.getMistakes = async (req, res) => {
+    try {
+        const { status = 'all', topic = '' } = req.query;
+        const [mistakes, summary] = await Promise.all([
+            Mistake.findByUser(req.user._id, { status, topic }),
+            Mistake.getSummaryByUser(req.user._id),
+        ]);
+
+        res.json({ success: true, mistakes, summary });
+    } catch (error) {
+        console.error('Get Mistakes Error:', error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// @desc    Generate personalized AI lesson for a candidate's mistake
+// @route   POST /api/career/mistakes/:id/explain
+// @access  Private (owner only)
+exports.explainMistake = async (req, res) => {
+    try {
+        const mistake = await Mistake.findByIdAndUser(req.params.id, req.user._id);
+        if (!mistake) {
+            return res.status(404).json({ success: false, message: 'Mistake not found or access denied.' });
+        }
+
+        if (mistake.aiLesson && !req.body?.refresh) {
+            return res.json({ success: true, mistake });
+        }
+
+        const model = getGeminiModel();
+        const prompt = `
+            You are a supportive technical mentor helping a candidate learn from a mistake.
+            Topic/Role: "${mistake.topic}" (${mistake.sourceType})
+            Question: "${mistake.question}"
+            Candidate's Answer: "${mistake.userAnswer}"
+            Expected / Ideal Answer: "${mistake.correctAnswer}"
+
+            Provide a concise, actionable learning breakdown with these 3 short sections:
+            1. **Why that answer missed the mark:** (1-2 sentences)
+            2. **Core Concept to Know:** (2-3 sentences)
+            3. **Quick Rule / Memory Tip for Next Time:** (1-2 sentences)
+        `;
+
+        const result = await model.generateContent(prompt);
+        const lesson = (await result.response).text().trim();
+        const updated = await Mistake.updateLesson(mistake.id, req.user._id, lesson);
+
+        res.json({ success: true, mistake: updated });
+    } catch (error) {
+        console.error('Explain Mistake Error:', error);
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// @desc    Toggle resolved/mastered status for a candidate's mistake
+// @route   PATCH /api/career/mistakes/:id/resolve
+// @access  Private (owner only)
+exports.resolveMistake = async (req, res) => {
+    try {
+        const existing = await Mistake.findByIdAndUser(req.params.id, req.user._id);
+        if (!existing) {
+            return res.status(404).json({ success: false, message: 'Mistake not found or access denied.' });
+        }
+
+        const nextResolved = req.body?.resolved !== undefined ? Boolean(req.body.resolved) : !existing.resolved;
+        const updated = await Mistake.setResolved(existing.id, req.user._id, nextResolved);
+
+        let pointsAwarded = 0;
+        if (!existing.resolved && nextResolved) {
+            pointsAwarded = 15;
+            await User.updateById(req.user._id, {
+                points: (req.user.points || 0) + pointsAwarded,
+            });
+        }
+
+        res.json({ success: true, mistake: updated, pointsAwarded });
+    } catch (error) {
+        console.error('Resolve Mistake Error:', error);
+        res.status(500).json({ success: false, message: error.message });
     }
 };

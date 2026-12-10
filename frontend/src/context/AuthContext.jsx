@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect } from 'react';
+import React, { createContext, useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 
 export const AuthContext = createContext();
@@ -10,24 +10,32 @@ export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
+    const refreshUser = useCallback(async () => {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            setUser(null);
+            return null;
+        }
+        try {
+            const res = await axios.get(`${API_BASE_URL}/auth/me`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            setUser(res.data.data);
+            return res.data.data;
+        } catch (err) {
+            localStorage.removeItem('token');
+            setUser(null);
+            return null;
+        }
+    }, []);
+
     useEffect(() => {
         const checkLoggedIn = async () => {
-            const token = localStorage.getItem('token');
-            if (token) {
-                try {
-                    const res = await axios.get(`${API_BASE_URL}/auth/me`, {
-                        headers: { Authorization: `Bearer ${token}` }
-                    });
-                    setUser(res.data.data);
-                } catch (err) {
-                    localStorage.removeItem('token');
-                    setUser(null);
-                }
-            }
+            await refreshUser();
             setLoading(false);
         };
         checkLoggedIn();
-    }, []);
+    }, [refreshUser]);
 
     const login = async (email, password) => {
         const res = await axios.post(`${API_BASE_URL}/auth/login`, { email, password });
@@ -36,8 +44,8 @@ export const AuthProvider = ({ children }) => {
         return res.data;
     };
 
-    const signup = async (name, email, password) => {
-        const res = await axios.post(`${API_BASE_URL}/auth/register`, { name, email, password });
+    const signup = async (name, email, password, role = 'candidate') => {
+        const res = await axios.post(`${API_BASE_URL}/auth/register`, { name, email, password, role });
         localStorage.setItem('token', res.data.token);
         setUser(res.data);
         return res.data;
@@ -63,7 +71,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, signup, logout, updateProgress }}>
+        <AuthContext.Provider value={{ user, loading, login, signup, logout, updateProgress, refreshUser }}>
             {children}
         </AuthContext.Provider>
     );
