@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import PasswordInput from '../components/PasswordInput';
 import './Login.css';
 
 const Signup = () => {
@@ -44,11 +45,11 @@ const Signup = () => {
                         padding: '12px 16px',
                         borderRadius: '8px',
                         marginBottom: '1rem',
-                        background: 'rgba(34,197,94,0.15)',
-                        border: '1px solid #22c55e',
-                        color: '#4ade80',
+                        background: 'var(--accent-soft)',
+                        border: '1px solid var(--accent)',
+                        color: 'var(--accent)',
                         textAlign: 'center',
-                        fontWeight: '500'
+                        fontWeight: '600'
                     }}>
                         {success}
                     </div>
@@ -86,12 +87,13 @@ const Signup = () => {
                             </select>
                         </div>
                         <div className="form-group">
-                            <label>Password</label>
-                            <input
-                                type="password"
+                            <label htmlFor="signup-password">Password</label>
+                            <PasswordInput
+                                id="signup-password"
                                 placeholder="Min 6 characters"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
+                                autoComplete="new-password"
                                 required
                                 minLength="6"
                             />

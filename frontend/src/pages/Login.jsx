@@ -1,6 +1,7 @@
 import React, { useState, useContext } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import PasswordInput from '../components/PasswordInput';
 import './Login.css';
 
 const Login = () => {
@@ -51,12 +52,13 @@ const Login = () => {
                         />
                     </div>
                     <div className="form-group">
-                        <label>Password</label>
-                        <input
-                            type="password"
+                        <label htmlFor="login-password">Password</label>
+                        <PasswordInput
+                            id="login-password"
                             placeholder="Enter your password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
+                            autoComplete="current-password"
                             required
                         />
                         <div style={{ textAlign: 'right', marginTop: '6px' }}>

@@ -11,8 +11,9 @@
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
   width: 100%;
-  z-index: 100;
+  z-index: 1000;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -56,13 +57,26 @@
 .dropdown {
   position: relative;
   display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: -8px;
 }
 
 .dropdown-toggle {
+  background: transparent;
+  border: none;
+  font-family: inherit;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
+}
+
+.dropdown-chevron {
+  transition: transform 0.2s ease;
+}
+
+.dropdown.open .dropdown-chevron {
+  transform: rotate(180deg);
 }
 
 .dropdown-content {
@@ -79,12 +93,18 @@
   border-radius: 10px;
   border: 1px solid var(--border);
   padding: 0.4rem;
-  margin-top: 0.35rem;
 }
 
-.dropdown:hover .dropdown-content {
+.dropdown.open .dropdown-content {
   display: flex;
   flex-direction: column;
+}
+
+@media (min-width: 961px) {
+  .dropdown:hover .dropdown-content {
+    display: flex;
+    flex-direction: column;
+  }
 }
 
 .dropdown-item {
@@ -299,15 +319,19 @@
 
   .dropdown-content {
     position: relative;
+    top: auto;
     box-shadow: none;
     border: 1px solid var(--border);
     background-color: var(--bg-subtle);
     min-width: 100%;
+    max-height: 45vh;
     margin-top: 0.35rem;
   }
 
   .dropdown {
     width: 100%;
+    padding-bottom: 0;
+    margin-bottom: 0;
   }
 
   .auth-nav-links {

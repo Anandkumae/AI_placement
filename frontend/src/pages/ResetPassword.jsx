@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Lock, CheckCircle2, ArrowLeft } from 'lucide-react';
 import api from '../services/api';
+import PasswordInput from '../components/PasswordInput';
 import './Login.css';
 
 const ResetPassword = () => {
@@ -69,22 +70,24 @@ const ResetPassword = () => {
                 {status.type !== 'success' && (
                     <form onSubmit={handleSubmit} className="auth-form">
                         <div className="form-group">
-                            <label>New Password</label>
-                            <input
-                                type="password"
+                            <label htmlFor="reset-new-password">New Password</label>
+                            <PasswordInput
+                                id="reset-new-password"
                                 placeholder="Minimum 6 characters"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
+                                autoComplete="new-password"
                                 required
                             />
                         </div>
                         <div className="form-group">
-                            <label>Confirm New Password</label>
-                            <input
-                                type="password"
+                            <label htmlFor="reset-confirm-password">Confirm New Password</label>
+                            <PasswordInput
+                                id="reset-confirm-password"
                                 placeholder="Repeat your new password"
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
+                                autoComplete="new-password"
                                 required
                             />
                         </div>
