@@ -11,13 +11,20 @@ const PORT = process.env.PORT || 5001;
 // Trust proxy - REQUIRED for Render.com (behind reverse proxy)
 app.set('trust proxy', 1);
 
-// CORS Configuration - Allow Vercel frontend
+// CORS Configuration - Allow Vercel / local Docker frontend
+const extraOrigins = (process.env.FRONTEND_URL || '')
+    .split(',')
+    .map(origin => origin.trim())
+    .filter(Boolean);
+
 const allowedOrigins = [
     'http://localhost:5173',
+    'http://localhost:5174',
     'http://localhost:3000',
-    process.env.FRONTEND_URL,
+    'http://localhost',
+    ...extraOrigins,
     'https://ai-based-smart-career-guidance-recr.vercel.app'
-].filter(Boolean);
+];
 
 app.use(cors({
     origin: function (origin, callback) {
