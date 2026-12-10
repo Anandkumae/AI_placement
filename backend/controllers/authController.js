@@ -18,7 +18,7 @@ exports.register = async (req, res) => {
         const { name, email, password } = req.body;
 
         // Check if user exists
-        const userExists = await User.findOne({ email });
+        const userExists = await User.findByEmail(email);
         if (userExists) {
             return res.status(400).json({ success: false, message: 'User already exists' });
         }
@@ -93,9 +93,9 @@ exports.login = async (req, res) => {
         const { email, password } = req.body;
 
         // Check for user email
-        const user = await User.findOne({ email }).select('+password');
+        const user = await User.findByEmail(email, { includePassword: true });
 
-        if (user && (await user.matchPassword(password))) {
+        if (user && (await User.matchPassword(password, user.password))) {
             res.json({
                 success: true,
                 _id: user._id,
@@ -134,14 +134,18 @@ exports.updateStats = async (req, res) => {
         const { points, streak, badge } = req.body;
         const user = await User.findById(req.user.id);
 
-        if (points) user.points += points;
-        if (streak) user.streak = streak;
+        if (points) user.points += Number(points);
+        if (streak) user.streak = Number(streak);
         if (badge && !user.badges.includes(badge)) user.badges.push(badge);
-        
-        user.lastLogin = Date.now();
-        await user.save();
 
-        res.json({ success: true, data: user });
+        const updatedUser = await User.updateById(req.user.id, {
+            points: user.points,
+            streak: user.streak,
+            badges: user.badges,
+            lastLogin: new Date(),
+        });
+
+        res.json({ success: true, data: updatedUser });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
@@ -152,10 +156,7 @@ exports.updateStats = async (req, res) => {
 // @access  Public
 exports.getLeaderboard = async (req, res) => {
     try {
-        const topUsers = await User.find()
-            .select('name points badges streak')
-            .sort({ points: -1 })
-            .limit(10);
+        const topUsers = await User.getLeaderboard(10);
             
         res.json({ success: true, leaderboard: topUsers });
     } catch (error) {
@@ -171,22 +172,19 @@ exports.updateProgress = async (req, res) => {
         const { moduleId } = req.body;
         const user = await User.findById(req.user.id);
 
-        if (!user.completedModules) {
-            user.completedModules = [];
-        }
-
-        const index = user.completedModules.indexOf(moduleId);
+        const completedModules = [...(user.completedModules || [])];
+        const index = completedModules.indexOf(moduleId);
         if (index > -1) {
             // Already completed, so un-complete it
-            user.completedModules.splice(index, 1);
+            completedModules.splice(index, 1);
         } else {
             // Not completed, mark it as completed
-            user.completedModules.push(moduleId);
+            completedModules.push(moduleId);
         }
 
-        await user.save();
+        const updatedUser = await User.updateById(req.user.id, { completedModules });
 
-        res.json({ success: true, completedModules: user.completedModules });
+        res.json({ success: true, completedModules: updatedUser.completedModules });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
@@ -197,18 +195,21 @@ exports.updateProgress = async (req, res) => {
 // @access  Public
 exports.forgotPassword = async (req, res) => {
     try {
-        const user = await User.findOne({ email: req.body.email });
+        const user = await User.findByEmail(req.body.email);
         if (!user) {
             return res.status(404).json({ success: false, message: 'No account found with that email address.' });
         }
 
         // Generate a secure random token
         const resetToken = crypto.randomBytes(32).toString('hex');
-        
+        const hashedToken = crypto.createHash('sha256').update(resetToken).digest('hex');
+        const expireAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
+
         // Hash it and save to DB (we store hashed, send plain to email)
-        user.resetPasswordToken = crypto.createHash('sha256').update(resetToken).digest('hex');
-        user.resetPasswordExpire = Date.now() + 60 * 60 * 1000; // 1 hour
-        await user.save({ validateBeforeSave: false });
+        await User.updateById(user.id, {
+            resetPasswordToken: hashedToken,
+            resetPasswordExpire: expireAt,
+        });
 
         // Build the reset URL
         const resetUrl = `${process.env.FRONTEND_URL || 'http://localhost:5173'}/reset-password/${resetToken}`;
@@ -217,9 +218,10 @@ exports.forgotPassword = async (req, res) => {
         if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
             console.error('EMAIL_USER or EMAIL_PASS not set in environment variables!');
             // Clear token since we can't send email
-            user.resetPasswordToken = undefined;
-            user.resetPasswordExpire = undefined;
-            await user.save({ validateBeforeSave: false });
+            await User.updateById(user.id, {
+                resetPasswordToken: null,
+                resetPasswordExpire: null,
+            });
             return res.status(500).json({ success: false, message: 'Email service not configured. Please contact support.' });
         }
 
@@ -259,11 +261,12 @@ exports.forgotPassword = async (req, res) => {
     } catch (error) {
         // If email fails, clear the token
         console.error('Forgot Password Error:', error.message);
-        const user = await User.findOne({ email: req.body.email });
+        const user = await User.findByEmail(req.body.email);
         if (user) {
-            user.resetPasswordToken = undefined;
-            user.resetPasswordExpire = undefined;
-            await user.save({ validateBeforeSave: false });
+            await User.updateById(user.id, {
+                resetPasswordToken: null,
+                resetPasswordExpire: null,
+            });
         }
         res.status(500).json({ success: false, message: `Email could not be sent: ${error.message}` });
     }
@@ -277,20 +280,18 @@ exports.resetPassword = async (req, res) => {
         // Hash the incoming token to match what's stored in DB
         const hashedToken = crypto.createHash('sha256').update(req.params.token).digest('hex');
 
-        const user = await User.findOne({
-            resetPasswordToken: hashedToken,
-            resetPasswordExpire: { $gt: Date.now() }
-        });
+        const user = await User.findByResetToken(hashedToken);
 
         if (!user) {
             return res.status(400).json({ success: false, message: 'Invalid or expired reset token. Please request a new one.' });
         }
 
         // Set new password
-        user.password = req.body.password;
-        user.resetPasswordToken = undefined;
-        user.resetPasswordExpire = undefined;
-        await user.save();
+        await User.updateById(user.id, {
+            password: req.body.password,
+            resetPasswordToken: null,
+            resetPasswordExpire: null,
+        });
 
         res.json({ success: true, message: 'Password reset successfully! You can now log in.' });
     } catch (error) {

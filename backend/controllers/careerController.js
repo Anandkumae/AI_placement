@@ -37,14 +37,13 @@ exports.getRecommendations = async (req, res) => {
         // Save to Database only if user is logged in
         if (data.success && req.user) {
             try {
-                const newAssessment = new Assessment({
+                const newAssessment = await Assessment.create({
                     user: req.user._id,
                     skills,
                     interests,
                     analysis: data.analysis,
                     recommendations: data.recommendations
                 });
-                await newAssessment.save();
                 data.assessmentId = newAssessment._id;
             } catch (dbError) {
                 console.error('Database Save Error:', dbError);
@@ -196,14 +195,13 @@ exports.analyzeResume = async (req, res) => {
         // Save to Database only if user is logged in
         if (data.bestFitRole && req.user) {
             try {
-                const newAssessment = new Assessment({
+                await Assessment.create({
                     user: req.user._id,
                     skills: `Resume Analysis for ${targetRole}`,
                     interests: targetRole,
                     analysis: data.matchAnalysis,
                     recommendations: [{ role: data.bestFitRole, match: "N/A", roadmap: "N/A" }]
                 });
-                await newAssessment.save();
             } catch (dbError) {
                 console.error('Database Save Error:', dbError);
             }
@@ -222,7 +220,7 @@ exports.getHistory = async (req, res) => {
         if (!req.user) {
             return res.json({ success: true, assessments: [] });
         }
-        const assessments = await Assessment.find({ user: req.user._id }).sort({ createdAt: -1 });
+        const assessments = await Assessment.findByUser(req.user._id);
         res.json({ success: true, assessments });
     } catch (error) {
         console.error('History Fetch Error:', error);

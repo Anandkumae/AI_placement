@@ -9,16 +9,19 @@ const protect = async (req, res, next) => {
         try {
             token = req.headers.authorization.split(' ')[1];
             const decoded = jwt.verify(token, process.env.JWT_SECRET || 'careercraft_secret_key_123');
-            req.user = await User.findById(decoded.id).select('-password');
-            next();
+            req.user = await User.findById(decoded.id);
+            if (!req.user) {
+                return res.status(401).json({ success: false, message: 'Not authorized, user not found' });
+            }
+            return next();
         } catch (error) {
             console.error(error);
-            res.status(401).json({ success: false, message: 'Not authorized, token failed' });
+            return res.status(401).json({ success: false, message: 'Not authorized, token failed' });
         }
     }
 
     if (!token) {
-        res.status(401).json({ success: false, message: 'Not authorized, no token' });
+        return res.status(401).json({ success: false, message: 'Not authorized, no token' });
     }
 };
 
@@ -29,7 +32,7 @@ const optionalAuth = async (req, res, next) => {
         if (authHeader && authHeader.startsWith('Bearer')) {
             const token = authHeader.split(' ')[1];
             const decoded = jwt.verify(token, process.env.JWT_SECRET || 'careercraft_secret_key_123');
-            req.user = await User.findById(decoded.id).select('-password');
+            req.user = await User.findById(decoded.id);
         } else {
             req.user = null;
         }

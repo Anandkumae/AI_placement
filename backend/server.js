@@ -1,9 +1,9 @@
 const express = require('express');
 const cors = require('cors');
-const mongoose = require('mongoose');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 require('dotenv').config();
+const { connectDB } = require('./config/db');
 
 const app = express();
 const PORT = process.env.PORT || 5001;
@@ -47,11 +47,9 @@ const limiter = rateLimit({
 });
 app.use('/api', limiter);
 
-// MongoDB Connection
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/careercraft';
-mongoose.connect(MONGO_URI)
-.then(() => console.log('MongoDB Connected'))
-.catch(err => console.error('MongoDB Connection Error:', err));
+// PostgreSQL Connection & Schema Initialization
+connectDB()
+    .catch(err => console.error('PostgreSQL Connection Error:', err.message || err.code || err));
 
 // Health Check Route
 app.get('/', (req, res) => {

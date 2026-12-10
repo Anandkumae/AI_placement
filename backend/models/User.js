@@ -1,70 +1,172 @@
-const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
+const { query } = require('../config/db');
 
-const userSchema = new mongoose.Schema({
-    name: {
-        type: String,
-        required: [true, 'Please add a name']
-    },
-    email: {
-        type: String,
-        required: [true, 'Please add an email'],
-        unique: true,
-        match: [
-            /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
-            'Please add a valid email'
-        ]
-    },
-    password: {
-        type: String,
-        required: [true, 'Please add a password'],
-        minlength: 6,
-        select: false // Don't return password by default
-    },
-    points: {
-        type: Number,
-        default: 100
-    },
-    streak: {
-        type: Number,
-        default: 1
-    },
-    lastLogin: {
-        type: Date,
-        default: Date.now
-    },
-    badges: {
-        type: [String],
-        default: ['Newcomer 🎯']
-    },
-    completedModules: {
-        type: [String],
-        default: []
-    },
-    resetPasswordToken: {
-        type: String
-    },
-    resetPasswordExpire: {
-        type: Date
-    },
-    createdAt: {
-        type: Date,
-        default: Date.now
+const EMAIL_REGEX = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+
+const formatUser = (row, { includePassword = false } = {}) => {
+    if (!row) return null;
+
+    const user = {
+        _id: row.id,
+        id: row.id,
+        name: row.name,
+        email: row.email,
+        points: row.points,
+        streak: row.streak,
+        lastLogin: row.last_login,
+        badges: row.badges || ['Newcomer 🎯'],
+        completedModules: row.completed_modules || [],
+        resetPasswordToken: row.reset_password_token,
+        resetPasswordExpire: row.reset_password_expire,
+        createdAt: row.created_at,
+    };
+
+    if (includePassword) {
+        user.password = row.password;
     }
-});
 
-// Encrypt password using bcrypt
-userSchema.pre('save', async function(next) {
-    if (!this.isModified('password')) {
-        return next();
-    }
-    const salt = await bcrypt.genSalt(10);
-    this.password = await bcrypt.hash(this.password, salt);
-});
-
-// Match user entered password to hashed password in database
-userSchema.methods.matchPassword = async function(enteredPassword) {
-    return await bcrypt.compare(enteredPassword, this.password);
+    return user;
 };
 
-module.exports = mongoose.model('User', userSchema);
+const hashPassword = async (plainPassword) => {
+    const salt = await bcrypt.genSalt(10);
+    return bcrypt.hash(plainPassword, salt);
+};
+
+const User = {
+    async create({ name, email, password }) {
+        if (!name || !String(name).trim()) {
+            throw new Error('Please add a name');
+        }
+        if (!email || !EMAIL_REGEX.test(String(email))) {
+            throw new Error('Please add a valid email');
+        }
+        if (!password || String(password).length < 6) {
+            throw new Error('Password must be at least 6 characters');
+        }
+
+        const hashedPassword = await hashPassword(password);
+        const { rows } = await query(
+            `INSERT INTO users (name, email, password)
+             VALUES ($1, $2, $3)
+             RETURNING *`,
+            [String(name).trim(), String(email).trim(), hashedPassword]
+        );
+
+        return formatUser(rows[0]);
+    },
+
+    async findByEmail(email, { includePassword = false } = {}) {
+        if (!email) return null;
+        const { rows } = await query(
+            'SELECT * FROM users WHERE email = $1 LIMIT 1',
+            [String(email).trim()]
+        );
+        return formatUser(rows[0], { includePassword });
+    },
+
+    async findById(id, { includePassword = false } = {}) {
+        const numericId = Number(id);
+        if (!Number.isInteger(numericId) || numericId <= 0) return null;
+
+        const { rows } = await query(
+            'SELECT * FROM users WHERE id = $1 LIMIT 1',
+            [numericId]
+        );
+        return formatUser(rows[0], { includePassword });
+    },
+
+    async findByResetToken(hashedToken) {
+        const { rows } = await query(
+            `SELECT * FROM users
+             WHERE reset_password_token = $1
+               AND reset_password_expire > NOW()
+             LIMIT 1`,
+            [hashedToken]
+        );
+        return formatUser(rows[0]);
+    },
+
+    async updateById(id, updates) {
+        const numericId = Number(id);
+        if (!Number.isInteger(numericId) || numericId <= 0) return null;
+
+        const columnMap = {
+            name: 'name',
+            email: 'email',
+            points: 'points',
+            streak: 'streak',
+            lastLogin: 'last_login',
+            badges: 'badges',
+            completedModules: 'completed_modules',
+            resetPasswordToken: 'reset_password_token',
+            resetPasswordExpire: 'reset_password_expire',
+        };
+
+        const setClauses = [];
+        const values = [];
+
+        if (updates.password !== undefined) {
+            if (String(updates.password).length < 6) {
+                throw new Error('Password must be at least 6 characters');
+            }
+            const hashedPassword = await hashPassword(updates.password);
+            values.push(hashedPassword);
+            setClauses.push(`password = $${values.length}`);
+        }
+
+        for (const [key, column] of Object.entries(columnMap)) {
+            if (updates[key] !== undefined) {
+                values.push(updates[key]);
+                setClauses.push(`${column} = $${values.length}`);
+            }
+        }
+
+        if (setClauses.length === 0) {
+            return this.findById(numericId);
+        }
+
+        values.push(numericId);
+        const { rows } = await query(
+            `UPDATE users
+             SET ${setClauses.join(', ')}
+             WHERE id = $${values.length}
+             RETURNING *`,
+            values
+        );
+
+        return formatUser(rows[0]);
+    },
+
+    async getLeaderboard(limit = 10) {
+        const { rows } = await query(
+            `SELECT id, name, points, badges, streak
+             FROM users
+             ORDER BY points DESC
+             LIMIT $1`,
+            [limit]
+        );
+
+        return rows.map((row) => ({
+            _id: row.id,
+            id: row.id,
+            name: row.name,
+            points: row.points,
+            badges: row.badges || ['Newcomer 🎯'],
+            streak: row.streak,
+        }));
+    },
+
+    async findAll() {
+        const { rows } = await query(
+            'SELECT * FROM users ORDER BY created_at DESC'
+        );
+        return rows.map((row) => formatUser(row));
+    },
+
+    async matchPassword(enteredPassword, hashedPassword) {
+        return bcrypt.compare(enteredPassword, hashedPassword);
+    },
+};
+
+module.exports = User;
