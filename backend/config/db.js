@@ -108,6 +108,31 @@ const initSchema = async () => {
         CREATE INDEX IF NOT EXISTS idx_learning_attempts_user_id ON learning_attempts(user_id, created_at DESC);
         CREATE INDEX IF NOT EXISTS idx_mistakes_user_id ON mistakes(user_id, resolved, created_at DESC);
     `);
+
+    await pool.query(`
+        ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
+        ALTER TABLE public.assessments ENABLE ROW LEVEL SECURITY;
+        ALTER TABLE public.learning_attempts ENABLE ROW LEVEL SECURITY;
+        ALTER TABLE public.mistakes ENABLE ROW LEVEL SECURITY;
+
+        REVOKE ALL PRIVILEGES ON TABLE
+            public.users,
+            public.assessments,
+            public.learning_attempts,
+            public.mistakes
+        FROM PUBLIC;
+
+        DO $$
+        BEGIN
+            IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+                EXECUTE 'REVOKE ALL PRIVILEGES ON TABLE public.users, public.assessments, public.learning_attempts, public.mistakes FROM anon';
+            END IF;
+            IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+                EXECUTE 'REVOKE ALL PRIVILEGES ON TABLE public.users, public.assessments, public.learning_attempts, public.mistakes FROM authenticated';
+            END IF;
+        END
+        $$;
+    `);
 };
 
 const connectDB = async () => {
