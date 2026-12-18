@@ -23,10 +23,12 @@ Built specifically to solve real-world career confusion through dynamic roadmaps
 ## 📸 Platform Sneak Peek
 
 <div align="center">
-  <img src="home_screenshot.png" width="800" alt="Skillbridge Home Page" style="border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);" />
+  <img src="Dashboard.jpeg" width="800" alt="AI Engineer Roadmap Dashboard" style="border-radius: 10px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);" />
   <br/>
-  <img src="dashboard_screenshot.png" width="390" alt="Dashboard" style="border-radius: 10px; margin-right: 10px;" />
-  <img src="roadmaps_screenshot.png" width="390" alt="Roadmaps" style="border-radius: 10px;" />
+  <img src="Resume_generator.jpeg" width="390" alt="ATS-Friendly Resume Generator" style="border-radius: 10px; margin-right: 10px;" />
+  <img src="Results_analysis.jpeg" width="390" alt="AI Analysis Results" style="border-radius: 10px;" />
+  <br/>
+  <img src="Students_leaderboard_dashboard.jpeg" width="390" alt="Recruiter Candidate Dashboard" style="border-radius: 10px; margin-right: 10px;" />
 </div>
 
 ---
