@@ -76,7 +76,7 @@ Built specifically to solve real-world career confusion through dynamic roadmaps
 
 ### 1️⃣ Clone the Repository
 ```bash
-git clone https://github.com/Harishganth-0704/AI-Based-Smart-Career-Guidance-Recruitment-Platform.git
+git clone https://github.com/Anandkumae/AI_placement
 cd AI-Based-Smart-Career-Guidance-Recruitment-Platform
 ```
 
@@ -88,7 +88,7 @@ npm install
 Create a `.env` file in the `backend/` directory:
 ```env
 PORT=5001
-MONGO_URI=your_mongodb_connection_string
+MONGO_URI=your_Postgresql_connection_string
 GEMINI_API_KEY=your_gemini_api_key
 JWT_SECRET=your_jwt_super_secret_key
 FRONTEND_URL=http://localhost:5174
