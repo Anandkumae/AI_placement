@@ -6,7 +6,7 @@
   [![React](https://img.shields.io/badge/React-19.0.0-blue?style=for-the-badge&logo=react)](https://reactjs.org/)
   [![Node.js](https://img.shields.io/badge/Node.js-18+-green?style=for-the-badge&logo=node.js)](https://nodejs.org/)
   [![Vite](https://img.shields.io/badge/Vite-7.0-purple?style=for-the-badge&logo=vite)](https://vitejs.dev/)
-  [![MongoDB](https://img.shields.io/badge/MongoDB-Ready-brightgreen?style=for-the-badge&logo=mongodb)](https://mongodb.com/)
+  [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Ready-brightgreen?style=for-the-badge&logo=postgresql)](https://www.postgresql.org/)
   [![Gemini AI](https://img.shields.io/badge/AI-Google_Gemini-orange?style=for-the-badge&logo=google)](https://ai.google.dev/)
 </div>
 
