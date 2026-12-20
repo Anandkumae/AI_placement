@@ -16,3 +16,12 @@ idea/
 *.sln
 *.sw?
 VITE_GEMINI_API_KEY="AIzaSy...your...actual...api...key"
+
+# Local presentation guide (generated)
+/PROJECT_DEVELOPMENT_PRESENTATION.md
+
+# Local technical implementation guide (generated)
+/PROJECT_TECHNICAL_IMPLEMENTATION_GUIDE.md
+
+# Local backend and database presentation script (generated)
+/PRESENTATION_BACKEND_DATABASE_SCRIPT.md

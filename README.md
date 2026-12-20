@@ -1,6 +1,4 @@
-<div align="center">
-  <img src="https://raw.githubusercontent.com/Harishganth-0704/AI-Based-Smart-Career-Guidance-Recruitment-Platform/main/frontend/public/vite.svg" width="100" height="100" alt="Skillbridge Logo" />
-  
+
   # 🚀 Skillbridge: AI-Powered Career Path Recommendation
   
   **The Ultimate AI Career Compass & B2B Recruitment Ecosystem**
