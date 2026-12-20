@@ -135,19 +135,6 @@ AI-Based-Smart-Career-Guidance-Recruitment-Platform/
 
 ---
 
-## 👨‍💻 Developer Profile
-
-<div align="center">
-  <img src="https://github.com/Harishganth-0704.png" width="150" height="150" alt="Harish Ganth" style="border-radius: 50%; border: 4px solid #00e676;" />
-  
-  ### Harish Ganth
-  **Full Stack Developer | B.E. CSE (Honors)**
-  
-  [GitHub](https://github.com/Harishganth-0704) | [LinkedIn](https://linkedin.com/in/harishganth07)
-</div>
-
----
-
 ## 🤝 Contributing
 Contributions, issues, and feature requests are welcome!
 1. Fork the Project
