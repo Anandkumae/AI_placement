@@ -88,7 +88,7 @@ npm install
 Create a `.env` file in the `backend/` directory:
 ```env
 PORT=5001
-MONGO_URI=your_Postgresql_connection_string
+POSTGRESql_URI=your_Postgresql_connection_string
 GEMINI_API_KEY=your_gemini_api_key
 JWT_SECRET=your_jwt_super_secret_key
 FRONTEND_URL=http://localhost:5174
